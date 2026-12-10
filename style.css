@@ -112,3 +112,9 @@ footer{padding-top:40px;padding-bottom:64px;color:var(--muted);font-size:14px;bo
 .hint.past{border-left-color:#c2410c}
 .item:target,.item:has(input:target){background:var(--accent-soft)}
 .item input{scroll-margin-top:140px}
+.resources{margin-top:16px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.resources h3{font-size:15px;margin:0 0 8px}
+.resources ul{list-style:none;margin:0;padding:0}
+.resources li{padding:6px 0}
+.resources a{font-weight:500}
+.resources span{display:block;font-size:14px;color:var(--muted)}
