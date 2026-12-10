@@ -13,7 +13,25 @@
 <body>
 <a class="skip" href="#main">Skip to the checklist</a>
 
-<header class="hero">
+<nav class="navbar" aria-label="Checklist sections">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Layoff checklist</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links">Sections <span aria-hidden="true">▾</span></button>
+    <ol class="nav-links" id="nav-links">
+      <li><a href="#first-48-hours">First 48 hours <span class="pip" data-for="first-48-hours"></span></a></li>
+      <li><a href="#unemployment">Unemployment <span class="pip" data-for="unemployment"></span></a></li>
+      <li><a href="#health-insurance">Health <span class="pip" data-for="health-insurance"></span></a></li>
+      <li><a href="#money">Money <span class="pip" data-for="money"></span></a></li>
+      <li><a href="#paperwork">Paperwork <span class="pip" data-for="paperwork"></span></a></li>
+      <li><a href="#references">References <span class="pip" data-for="references"></span></a></li>
+      <li><a href="#job-search">Job search <span class="pip" data-for="job-search"></span></a></li>
+      <li><a href="#take-care">Self-care <span class="pip" data-for="take-care"></span></a></li>
+    </ol>
+  </div>
+  <div class="nav-bar" aria-hidden="true"><span id="nav-bar"></span></div>
+</nav>
+
+<header class="hero" id="top">
   <p class="eyebrow">For anyone just laid off in the US</p>
   <h1>Laid off? A first-month checklist</h1>
   <p class="lede">The first week is a blur of portals, deadlines, and forms nobody explains. This is the list I wish I'd had. Check things off as you go. Your progress stays in this browser only.</p>
@@ -27,18 +45,7 @@
   <div class="bar" aria-hidden="true"><span id="overall-bar"></span></div>
 </header>
 
-<nav class="toc" aria-label="Sections">
-  <ol>
-    <li><a href="#first-48-hours">First 48 hours</a></li>
-    <li><a href="#unemployment">Unemployment</a></li>
-    <li><a href="#health-insurance">Health insurance</a></li>
-    <li><a href="#money">Money</a></li>
-    <li><a href="#paperwork">Paperwork</a></li>
-    <li><a href="#references">References</a></li>
-    <li><a href="#job-search">Job search</a></li>
-    <li><a href="#take-care">Taking care of yourself</a></li>
-  </ol>
-</nav>
+
 
 <main id="main">
 

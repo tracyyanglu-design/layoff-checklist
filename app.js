@@ -32,10 +32,14 @@
       var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
       g.querySelector(".count").textContent = n + "/" + boxes.length;
       g.classList.toggle("complete", n === boxes.length);
+      var pip = document.querySelector('.pip[data-for="' + g.id + '"]');
+      if (pip) { pip.textContent = n === boxes.length ? "✓" : n + "/" + boxes.length; pip.classList.toggle("done", n === boxes.length); }
       all += boxes.length; done += n;
     });
+    var pct = (all ? (done / all) * 100 : 0) + "%";
     document.getElementById("overall-count").textContent = done + " of " + all;
-    document.getElementById("overall-bar").style.width = (all ? (done / all) * 100 : 0) + "%";
+    document.getElementById("overall-bar").style.width = pct;
+    document.getElementById("nav-bar").style.width = pct;
   }
   update();
 
@@ -81,18 +85,35 @@
     update(); say("Progress cleared.");
   });
 
-  // Highlight the section in view in the sticky nav.
+  // Navbar: mobile menu toggle.
+  var menuBtn = document.querySelector(".menu-btn");
+  var navList = document.getElementById("nav-links");
+  function closeMenu() { navList.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+  menuBtn.addEventListener("click", function () {
+    var open = navList.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  navList.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeMenu(); } });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".navbar")) closeMenu(); });
+
+  // Highlight the section in view, and keep its link visible in the bar.
   if ("IntersectionObserver" in window) {
     var links = {};
-    document.querySelectorAll(".toc a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    navList.querySelectorAll("a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting && links[e.target.id]) {
-          Object.values(links).forEach(function (a) { a.classList.remove("active"); });
-          links[e.target.id].classList.add("active");
+          Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); links[k].removeAttribute("aria-current"); });
+          var a = links[e.target.id];
+          a.classList.add("active"); a.setAttribute("aria-current", "true");
+          if (!navList.classList.contains("open")) {
+            var l = a.offsetLeft, r = l + a.offsetWidth;
+            if (l < navList.scrollLeft || r > navList.scrollLeft + navList.clientWidth) navList.scrollTo({ left: l - 16, behavior: "smooth" });
+          }
         }
       });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    document.querySelectorAll(".group").forEach(function (s) { io.observe(s); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll("#key-dates, .group").forEach(function (s) { io.observe(s); });
   }
 })();
