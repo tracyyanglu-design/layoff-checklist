@@ -89,3 +89,26 @@ footer{padding-top:40px;padding-bottom:64px;color:var(--muted);font-size:14px;bo
   .dates{background:none;border:1px solid #000}
   a{color:#000}
 }
+
+/* Deadlines from key dates */
+.date-grid select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;height:42px}
+.timeline{margin-top:20px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.timeline h3{font-size:15px;margin:0 0 8px}
+.timeline ol{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:baseline;padding:8px 0;font-size:15px;border-bottom:1px solid color-mix(in srgb,var(--accent) 15%,transparent)}
+.timeline li:last-child{border-bottom:0}
+.timeline .when{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.timeline a{color:var(--ink);text-decoration:none}
+.timeline a:hover{text-decoration:underline}
+.timeline .rel{font-size:13px;color:var(--muted);white-space:nowrap}
+.timeline li.soon .rel{color:var(--accent);font-weight:600}
+.timeline li.past{opacity:.55}
+.timeline li.past a{text-decoration:line-through}
+.fine{font-size:13px;color:var(--muted);margin:12px 0 0}
+@media (max-width:560px){.timeline li{grid-template-columns:1fr auto}.timeline .when{grid-column:1/-1}}
+
+.hint{grid-column:2;margin:-4px 0 0;font-size:14px;color:var(--muted);padding-left:10px;border-left:2px solid var(--line)}
+.hint.soon{border-left-color:var(--accent);color:var(--ink)}
+.hint.past{border-left-color:#c2410c}
+.item:target,.item:has(input:target){background:var(--accent-soft)}
+.item input{scroll-margin-top:140px}

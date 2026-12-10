@@ -51,14 +51,23 @@
 
 <section id="key-dates" class="dates" aria-labelledby="key-dates-h">
   <h2 id="key-dates-h">Your key dates</h2>
-  <p class="note">Fill these in first. Most deadlines below count from one of them.</p>
+  <p class="note">Add what you know. The page turns them into estimated deadlines below and next to the related steps. Saved in this browser only.</p>
   <div class="date-grid">
     <label>Last day worked <input type="date" data-key="date-last-worked"></label>
-    <label>Last day paid <input type="date" data-key="date-last-paid"></label>
     <label>Health coverage ends <input type="date" data-key="date-coverage-ends"></label>
     <label>Severance signing deadline <input type="date" data-key="date-severance-deadline"></label>
     <label>Unemployment filed <input type="date" data-key="date-ui-filed"></label>
-    <label>Weekly certification day <input type="text" placeholder="e.g. Sunday" data-key="text-cert-day"></label>
+    <label>Certification day
+      <select data-key="text-cert-day">
+        <option value="">Choose a day</option>
+        <option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+      </select>
+    </label>
+  </div>
+  <div id="timeline" class="timeline" hidden>
+    <h3>Coming up</h3>
+    <ol id="timeline-list"></ol>
+    <p class="fine">Estimates from common federal rules and typical state practice. Your notices and your state's site have the final word.</p>
   </div>
 </section>
 
@@ -67,7 +76,7 @@
   <ul class="checks">
     <li data-id="f1">Breathe. Nothing on this list has to happen in the next hour.</li>
     <li data-id="f2">Save what you're allowed to keep before access goes away: your own pay stubs, benefits info, reviews, and contacts. Don't take company files.</li>
-    <li data-id="f3">Fill in your key dates above.</li>
+    <li data-id="f3">Fill in <a href="#key-dates">your key dates</a>. The page turns them into deadlines.</li>
     <li data-id="f4">Ask HR to put anything verbal in writing: final pay, PTO payout, severance terms, and when benefits end.</li>
     <li data-id="f5">Read the severance agreement before you sign it. If you're 40 or older, US law usually gives you at least 21 days to review (45 in a group layoff) and 7 days to revoke after signing (<a href="https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements">EEOC</a>).</li>
     <li data-id="f6">Tell the people who need to know. You can decide later how public to be.</li>
