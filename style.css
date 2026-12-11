@@ -217,3 +217,4 @@ button{font-size:15px;padding:9px 16px}
   .nav-select{max-width:none;width:100%;font-size:16px;padding:10px;border-radius:8px}
   .state-first{grid-template-columns:1fr}
 }
+kbd{font:inherit;font-size:13px;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--card)}

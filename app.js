@@ -225,18 +225,27 @@
   var gBtn = document.getElementById("ex-gdocs");
   if (gBtn) gBtn.addEventListener("click", function () {
     var src = document.getElementById("printable").cloneNode(true);
-    src.querySelectorAll(".item").forEach(function (it) {
-      var on = it.querySelector("input").checked;
-      var p = document.createElement("p");
-      p.textContent = (on ? "☑ " : "☐ ") + it.querySelector("label").textContent.replace(/\s+/g, " ").trim();
-      it.parentNode.replaceChild(p, it);
-    });
+    // Real bulleted lists, so Google Docs can turn them into checklists in one step.
     src.querySelectorAll(".hint").forEach(function (h) { h.remove(); });
+    src.querySelectorAll("ul.checks").forEach(function (ul) {
+      var out = document.createElement("ul");
+      ul.querySelectorAll(".item").forEach(function (it) {
+        var li = document.createElement("li");
+        li.setAttribute("role", "checkbox");
+        var on = it.querySelector("input").checked;
+        li.setAttribute("aria-checked", on ? "true" : "false");
+        var txt = it.querySelector("label").textContent.replace(/\s+/g, " ").trim();
+        if (on) { var st = document.createElement("s"); st.textContent = txt; li.appendChild(st); }
+        else li.textContent = txt;
+        out.appendChild(li);
+      });
+      ul.parentNode.replaceChild(out, ul);
+    });
     var htmlDoc = "<html><body>" + src.innerHTML + "</body></html>";
     var text = src.innerText || src.textContent;
     var done = function (ok) {
       if (!status) return;
-      if (ok) status.innerHTML = 'Copied. <a href="https://docs.new" target="_blank" rel="noopener">Open a new Google Doc</a> and paste (Ctrl+V or Cmd+V).';
+      if (ok) status.innerHTML = 'Copied. <a href="https://docs.new" target="_blank" rel="noopener">Open a new Google Doc</a> and paste. Then select all and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>9</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>9</kbd> on Mac) to turn the bullets into checkboxes.';
       else status.textContent = "Couldn't copy automatically. Try the Word file and upload it to Google Drive.";
     };
     try {

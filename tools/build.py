@@ -384,7 +384,7 @@ page("export", "Save or share", f"""
     <div class="export-options">
       <button type="button" class="ex-opt" id="ex-pdf"><span class="ex-t">PDF</span><span class="ex-d">Opens your print window. Choose "Save as PDF".</span></button>
       <a class="ex-opt" id="ex-docx" href="layoff-checklist.docx" download><span class="ex-t">Word (.docx)</span><span class="ex-d">A blank copy to fill in. Opens in Word or Pages.</span></a>
-      <button type="button" class="ex-opt" id="ex-gdocs"><span class="ex-t">Google Docs</span><span class="ex-d">Copies the checklist with your progress, then opens a new doc so you can paste.</span></button>
+      <button type="button" class="ex-opt" id="ex-gdocs"><span class="ex-t">Google Docs</span><span class="ex-d">Copies it with your progress. Paste into a new doc, then one shortcut turns the bullets into checkboxes.</span></button>
     </div>
     <p id="status" class="ex-status" role="status" aria-live="polite"></p>
     <p class="aside">You can also upload the Word file to Google Drive and choose Open with Google Docs.</p>
