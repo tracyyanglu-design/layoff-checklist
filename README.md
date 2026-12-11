@@ -9,6 +9,12 @@ A small static site for anyone just laid off in the US. It starts with empathy, 
 
 Progress and dates save in the browser only. Nothing is sent anywhere.
 
+## Make your own copy
+
+1. Click **Fork** at the top of this page (or download the ZIP from **Code**).
+2. In your copy, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Edit `tools/build.py` to make it yours. Your site goes live at `https://<your-username>.github.io/layoff-checklist/`.
+
 ## Editing copy
 
 All copy lives in `tools/build.py`. To change it in the browser:

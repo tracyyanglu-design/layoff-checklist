@@ -402,7 +402,19 @@ window.LAYOFF_DATA = {
     },
     {
      "id": "f5",
-     "text": "Don't rush to sign severance. If you're 40 or older, US law usually gives you at least 21 days to review (45 in a group layoff) and 7 days to revoke after signing (<a href=\"https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements\">EEOC</a>)."
+     "text": "Don't rush to sign severance, and know it's often negotiable: more weeks, help with COBRA, equity vesting, or how they'll describe your exit. An hour with an employment lawyer can be worth it. If you're 40 or older, US law usually gives you at least 21 days to review (45 in a group layoff) and 7 days to revoke after signing (<a href=\"https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements\">EEOC</a>)."
+    },
+    {
+     "id": "f9",
+     "text": "Ask for a letter that says your role was eliminated. It helps with unemployment and future background checks."
+    },
+    {
+     "id": "f8",
+     "text": "Check whether the WARN Act applies. Many large layoffs require 60 days' notice, or pay in place of notice (<a href=\"https://www.dol.gov/agencies/eta/layoffs/warn\">DOL</a>). Some states have their own, stricter rules."
+    },
+    {
+     "id": "f7",
+     "text": "On a work visa? If you're on an H-1B or similar status, you usually have a grace period of up to 60 days to find a new sponsor or change status. Talk to an immigration attorney early (<a href=\"https://www.uscis.gov/working-in-the-united-states/options-for-nonimmigrant-workers-following-termination-of-employment\">USCIS</a>)."
     },
     {
      "id": "p1",

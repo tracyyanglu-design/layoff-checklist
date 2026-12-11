@@ -19,8 +19,11 @@ ITEMS = {
   "f2": "Save what's yours before access goes away: your own pay stubs, benefits info, reviews, and contacts. Don't take company files.",
   "f3": 'Write down <a href="dates.html">your key dates</a>. The site turns them into deadlines.',
   "f4": "Ask HR to put anything verbal in writing: final pay, PTO payout, severance terms, and when benefits end.",
-  "f5": 'Don\'t rush to sign severance. If you\'re 40 or older, US law usually gives you at least 21 days to review (45 in a group layoff) and 7 days to revoke after signing (<a href="https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements">EEOC</a>).',
+  "f5": 'Don\'t rush to sign severance, and know it\'s often negotiable: more weeks, help with COBRA, equity vesting, or how they\'ll describe your exit. An hour with an employment lawyer can be worth it. If you\'re 40 or older, US law usually gives you at least 21 days to review (45 in a group layoff) and 7 days to revoke after signing (<a href="https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements">EEOC</a>).',
   "f6": "Tell people when you're ready. Not before.",
+  "f7": 'On a work visa? If you\'re on an H-1B or similar status, you usually have a grace period of up to 60 days to find a new sponsor or change status. Talk to an immigration attorney early (<a href="https://www.uscis.gov/working-in-the-united-states/options-for-nonimmigrant-workers-following-termination-of-employment">USCIS</a>).',
+  "f8": 'Check whether the WARN Act applies. Many large layoffs require 60 days\' notice, or pay in place of notice (<a href="https://www.dol.gov/agencies/eta/layoffs/warn">DOL</a>). Some states have their own, stricter rules.',
+  "f9": "Ask for a letter that says your role was eliminated. It helps with unemployment and future background checks.",
   # Unemployment
   "u1": 'Find your state\'s unemployment office with the <a href="https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx">CareerOneStop Benefits Finder</a> (US Department of Labor).',
   "u2": "File for unemployment as soon as you can, even if you're getting severance. In most states your claim starts the week you file.",
@@ -84,10 +87,12 @@ TOPICS = [
        items=["h1","h2","h3","h4","h5","h6"],
        sources=[("US Department of Labor: COBRA","https://www.dol.gov/general/topic/health-plans/cobra"),
                 ("HealthCare.gov: If you lose job-based coverage","https://www.healthcare.gov/have-job-based-coverage/if-you-lose-job-based-coverage/")]),
-  dict(slug="severance", title="Severance and paperwork", blurb="What to ask, what to keep.",
+  dict(slug="severance", title="Severance and paperwork", blurb="What to ask, what to negotiate, what to keep.",
        intro="Get things in writing, take your time on anything you sign, and keep one folder.",
-       items=["f4","f5","p1","p2","p3","p4","p5","p6"],
-       sources=[("EEOC: Waivers in severance agreements","https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements")]),
+       items=["f4","f5","f9","f8","f7","p1","p2","p3","p4","p5","p6"],
+       sources=[("EEOC: Waivers in severance agreements","https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements"),
+                ("US Department of Labor: WARN Act","https://www.dol.gov/agencies/eta/layoffs/warn"),
+                ("USCIS: Options for nonimmigrant workers after termination","https://www.uscis.gov/working-in-the-united-states/options-for-nonimmigrant-workers-following-termination-of-employment")]),
   dict(slug="money", title="Money", blurb="Runway, retirement, equity, taxes.",
        intro="Know your runway. Then protect the things that have deadlines.",
        items=["m1","m2","m3","m4","m5","m6","m7"], sources=[]),
@@ -114,13 +119,13 @@ STAGES = [
   dict(slug="coming", label="It's coming", sub="I've been told, but I'm still working",
        title="You've been told. Use the time you have.",
        lede="You still have access, benefits, and coworkers. A few small moves now make the weeks after easier.",
-       items=["f2","f4","h1","h6","r1"],
+       items=["f2","f4","f9","h1","r1"],
        enough="That's it for now. Keep doing your job as well as you can stand to, and be kind to yourself.",
        next=("today", "After your last day")),
   dict(slug="today", label="Today or yesterday", sub="It just happened",
        title="Today, just a few things. Then rest.",
        lede="You don't need a plan yet. You need a few dates written down and a good night's sleep.",
-       items=["f1","f2","f3","u2","f5"],
+       items=["f1","f2","f3","u2","f5","f7"],
        enough="That's enough for today. Really. The rest can wait until tomorrow.",
        next=("weeks", "Over the next week or two")),
   dict(slug="weeks", label="In the last week or two", sub="The dust is settling",
@@ -167,6 +172,11 @@ def page(name, title, body, active="", cls="", desc="A gentle, step-by-step guid
 <meta property="og:title" content="{html.escape(t)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://tracyyanglu-design.github.io/layoff-checklist/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="I'm sorry. This really sucks. A gentle guide for the first weeks after a layoff.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css?v={VER}">
 </head>
 <body class="{cls}">
