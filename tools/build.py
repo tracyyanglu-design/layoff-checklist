@@ -296,6 +296,7 @@ HELPED = [
   ("🫶", "Find your people.", "Join a community. Maybe that's a WhatsApp group, or a Slack for alumni of your company. It helps to talk with people going through the same thing."),
   ("🌤️", "Move your body. Go outside.", "Enjoy the sun. Even a short walk resets the day."),
   ("☕", "Talk to someone outside tech.", "It's a good reminder that there's a whole world beyond this."),
+  ("💪", "Remember that you can do hard things.", "You've gotten up every time you've been knocked down before, and you will again."),
   ("🎨", "Do what you wished you had time for.", "Start a book, a painting, or a recipe. Pick something that makes you feel good, and like you're learning something or gaining a new skill."),
 ]
 helped_cards = "".join(f'<li class="helped-card"><span class="helped-icon" aria-hidden="true">{i}</span><div><h2>{h}</h2><p>{b}</p></div></li>' for i, h, b in HELPED)
