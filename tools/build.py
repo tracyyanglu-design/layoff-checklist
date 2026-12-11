@@ -98,7 +98,7 @@ TOPICS = [
        extra=[("Why is it so hard to find a job right now?","https://curatedambition.substack.com/p/why-is-it-so-hard-to-find-a-job-right-now","Curated Ambition, on Substack. Context for why this market feels so hard."),
               ("Jobright","https://jobright.ai","AI job matching across job boards, resume feedback, and help finding people at the companies you want.")]),
   dict(slug="care", title="Taking care of yourself", blurb="Routine, limits, and people.",
-       intro="The search is long. Pace yourself like it is.",
+       intro="The search is long. Pace yourself like it is. And see <a href=\"helped.html\">things that helped me</a>.",
        note="<strong>People may not know what to say.</strong> Some will say the wrong thing. Some will be helpful. Either way, don't pay too much attention. That's more about them than you.",
        items=["t1","t2","t3","t4"],
        sources=[("988 Suicide & Crisis Lifeline","https://988lifeline.org/")]),
@@ -222,6 +222,7 @@ for i, s in enumerate(STAGES):
   <p class="lede">{s["lede"]}</p>
   <div class="group">{checks(s["items"])}</div>
   <p class="enough">{s["enough"]}</p>
+  {'<a class="helped-link" href="helped.html"><span aria-hidden="true">🫶</span> Things that helped me <span aria-hidden="true">→</span></a>' if s["slug"] in ("weeks", "later") else ""}
   <a class="next-card" href="{nslug}.html"><span class="next-k">Next</span><span class="next-t">{nlabel}</span><span class="arrow" aria-hidden="true">→</span></a>
   <p class="aside">Or browse <a href="resources.html">all resources by topic</a>.</p>
 </section>
@@ -256,6 +257,7 @@ page("resources", "Resources", f'''
   <h1>You've got this. Here's everything, by topic.</h1>
   <p class="lede">Take them in any order. Each page is short, with links to official sources. Make it yours: check things off, add your dates, then <a href="export.html">print or save your copy</a>.</p>
   <div class="topic-grid">{cards}
+    <a class="topic-card is-warm" href="helped.html"><span class="topic-title">Things that helped me</span><span class="topic-blurb">Community, sunshine, and something new.</span></a>
     <a class="topic-card is-tool" href="dates.html"><span class="topic-title">Your dates</span><span class="topic-blurb">Turn your dates into a deadline list.</span></a>
   </div>
   <div class="toolbar">
@@ -288,6 +290,24 @@ for i, t in enumerate(TOPICS):
   <a class="next-card" href="{nxt["slug"]}.html"><span class="next-k">Next topic</span><span class="next-t">{nxt["title"]}</span><span class="arrow" aria-hidden="true">→</span></a>
 </section>
 ''', active="resources")
+
+# ---------------------------------------------------------------- things that helped me
+HELPED = [
+  ("🫶", "Find your people.", "Join a community. Maybe that's a WhatsApp group, or a Slack for alumni of your company. It helps to talk with people going through the same thing."),
+  ("🌤️", "Move your body. Go outside.", "Enjoy the sun. Even a short walk resets the day."),
+  ("☕", "Talk to someone outside tech.", "It's a good reminder that there's a whole world beyond this."),
+  ("🎨", "Do what you wished you had time for.", "Start a book, a painting, or a recipe. Pick something that makes you feel good, and like you're learning something or gaining a new skill."),
+]
+helped_cards = "".join(f'<li class="helped-card"><span class="helped-icon" aria-hidden="true">{i}</span><div><h2>{h}</h2><p>{b}</p></div></li>' for i, h, b in HELPED)
+page("helped", "Things that helped me", f"""
+<section class="narrow helped">
+  <p class="eyebrow"><a href="resources.html">Resources</a></p>
+  <h1>Things that helped me</h1>
+  <p class="lede">Not a to-do list. Just what made the hard days lighter for me.</p>
+  <ul class="helped-list">{helped_cards}</ul>
+  <a class="next-card" href="resources.html"><span class="next-k">When you're ready</span><span class="next-t">Back to resources</span><span class="arrow" aria-hidden="true">→</span></a>
+</section>
+""", active="resources", desc="Things that helped me after my layoff: community, getting outside, and making time for something new.")
 
 # ---------------------------------------------------------------- states
 # Official state unemployment (UI) sites, and the state's own health insurance
@@ -408,4 +428,4 @@ build_docx()
 data = {"states": {k: {"name": v[0], "ui": v[1], "mkt": (list(v[2]) if v[2] else None)} for k, v in STATES.items()},
         "topics": [{"slug": t["slug"], "title": t["title"], "items": [{"id": i, "text": ITEMS[i]} for i in t["items"]]} for t in TOPICS]}
 (ROOT / "data.js").write_text("window.LAYOFF_DATA = " + json.dumps(data, indent=1) + ";\n")
-print("built", len(STAGES) + len(TOPICS) + 5, "pages")
+print("built", len(STAGES) + len(TOPICS) + 6, "pages")
