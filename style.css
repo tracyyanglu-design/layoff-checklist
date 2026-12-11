@@ -246,3 +246,59 @@ select:hover{border-color:var(--accent)}
 .chip-btn:hover{color:var(--ink);border-color:var(--accent)}
 @media print{.chip-btn{display:none}}
 .nav-links{align-items:center}
+
+/* ---- Small moments (Dec 2026). Calm, short, and off for reduced motion. ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:ease-out}
+.navbar{view-transition-name:navbar}
+
+/* Checkbox: the tick draws in with a soft bounce */
+.item input::after{transition:opacity .12s}
+.item.just input{animation:tick-pop .32s cubic-bezier(.3,1.5,.6,1)}
+.item.just input::after{animation:tick-draw .28s ease-out}
+.item label{transition:color .25s}
+@keyframes tick-pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes tick-draw{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+
+/* List done */
+.page-done{display:none;margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:15px}
+.page-done.show{display:block}
+.page-done.animate{animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Landing: welcome back + hug */
+.hug-row{display:flex;align-items:center;gap:14px;margin:0 0 20px}
+.hug-row .hug{margin:0}
+button.hug{padding:0;border:0;cursor:pointer;flex:none;font:inherit}
+button.hug:hover{background:color-mix(in srgb,var(--accent-soft) 70%,var(--accent) 12%)}
+.hug.squeeze span{animation:squeeze .45s cubic-bezier(.3,1.4,.6,1)}
+@keyframes squeeze{0%{transform:scale(1)}35%{transform:scale(.86,.9)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.hug-line{margin:0;font-size:14px;color:var(--muted);max-width:340px;line-height:1.4}
+.hug-line.said{font-size:16px;color:var(--ink)}
+.hug-line.fresh{animation:rise .3s ease-out}
+.welcome{margin:0 0 16px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px;animation:rise .35s ease-out}
+.welcome a{white-space:nowrap}
+
+/* Saved reassurance */
+.saved{position:fixed;right:20px;bottom:20px;z-index:25;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.08);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.saved.show{opacity:1;transform:none}
+
+/* Timeline reveal + today marker */
+.timeline li.reveal{animation:rise .3s ease-out both;animation-delay:calc(var(--i,0) * 50ms)}
+.timeline li.today-mark{border-bottom:0;border-top:1px dashed var(--accent);padding:8px 0}
+.timeline .you{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent)}
+.timeline .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+
+/* Copy feedback */
+.ex-opt{transition:border-color .15s,background-color .2s}
+.ex-opt.copied{border-color:var(--accent);background:var(--accent-soft)}
+
+/* Arrows nudge forward on hover */
+.arrow{display:inline-block;transition:transform .18s ease-out}
+.choice:hover .arrow,.next-card:hover .arrow,.btn:hover .arrow,.welcome a:hover .arrow{transform:translateX(4px)}
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .item.just input,.item.just input::after,.page-done.animate,.hug.squeeze span,.hug-line.fresh,.welcome,.timeline li.reveal{animation:none!important}
+}
+@media print{.saved,.page-done,.welcome,.hug-row{display:none!important}}

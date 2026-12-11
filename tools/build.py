@@ -197,7 +197,8 @@ def checks(ids):
 # ---------------------------------------------------------------- pages
 page("index", "", '''
 <section class="landing">
-  <div class="hug" aria-hidden="true"><span>🫂</span></div>
+  <div class="hug-row"><button type="button" class="hug" aria-label="A kind word"><span aria-hidden="true">🫂</span></button><p class="hug-line" aria-live="polite">Tap for a kind word</p></div>
+  <p class="welcome" id="welcome" hidden></p>
   <p class="eyebrow">If you were just laid off</p>
   <h1>I'm sorry. This really sucks.</h1>
   <div class="landing-body">
@@ -208,7 +209,7 @@ page("index", "", '''
   </div>
   <div class="cta-row">
     <a class="btn primary" href="start.html">Take one small step</a>
-    <a class="btn quiet" href="resources.html">Go straight to resources <span aria-hidden="true">→</span></a>
+    <a class="btn quiet" href="resources.html">Go straight to resources <span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <p class="landing-note">Use it as a starting point. Check things off, add your dates, then <a href="export.html">print it or save it</a> as a PDF, Word doc, or Google Doc.</p>
 </section>

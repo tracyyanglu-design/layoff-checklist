@@ -21,15 +21,52 @@
     while (li.firstChild) label.appendChild(li.firstChild);
     wrap.appendChild(box); wrap.appendChild(label);
     li.appendChild(wrap);
-    box.addEventListener("change", function () { state[id] = box.checked; save(); update(); });
+    box.addEventListener("change", function () {
+      state[id] = box.checked; save(); update();
+      wrap.classList.remove("just"); void wrap.offsetWidth; if (box.checked) wrap.classList.add("just");
+      pageDone(true); saved();
+    });
   });
 
   document.querySelectorAll("[data-key]").forEach(function (input) {
     var k = input.dataset.key;
     if (state[k]) input.value = state[k];
     var ev = input.tagName === "SELECT" ? "change" : "input";
-    input.addEventListener(ev, function () { state[k] = input.value; save(); deadlines(); });
+    input.addEventListener(ev, function () { state[k] = input.value; save(); deadlines(true); saved(); });
   });
+
+  // "Saved on this device" reassurance.
+  var savedEl = document.createElement("div");
+  savedEl.className = "saved"; savedEl.setAttribute("aria-hidden", "true");
+  savedEl.textContent = "Saved on this device ✓";
+  document.body.appendChild(savedEl);
+  var savedTimer;
+  function saved() {
+    clearTimeout(savedTimer);
+    savedEl.classList.add("show");
+    savedTimer = setTimeout(function () { savedEl.classList.remove("show"); }, 1600);
+  }
+
+  // When every item in a list is checked, a quiet line appears.
+  function pageDone(animate) {
+    document.querySelectorAll(".group").forEach(function (g) {
+      var boxes = g.querySelectorAll(".item input"), n = 0;
+      boxes.forEach(function (b) { if (b.checked) n++; });
+      var msg = g.querySelector(".page-done");
+      if (!msg) {
+        msg = document.createElement("p"); msg.className = "page-done";
+        msg.setAttribute("role", "status");
+        var under = g.querySelector(".clear-under");
+        if (under) g.insertBefore(msg, under); else g.appendChild(msg);
+      }
+      var all = boxes.length && n === boxes.length;
+      if (all && !msg.classList.contains("show")) {
+        msg.textContent = "That's this list done. One less thing on your plate. 🌱";
+        msg.classList.toggle("animate", !!animate);
+        msg.classList.add("show");
+      } else if (!all) { msg.classList.remove("show", "animate"); msg.textContent = ""; }
+    });
+  }
 
   function update() {
     var all = 0, done = 0;
@@ -50,6 +87,43 @@
     if (bar) bar.style.width = (all ? (done / all) * 100 : 0) + "%";
   }
   update();
+  pageDone(false);
+
+  // Landing: welcome back, with progress made visible.
+  var welcome = document.getElementById("welcome");
+  if (welcome) {
+    var uniq = Object.keys(state).filter(function (k) { return k.indexOf("c-") === 0 && state[k]; }).length;
+    if (uniq > 0) {
+      welcome.innerHTML = "Welcome back. You've already done <strong>" + uniq + (uniq === 1 ? " thing" : " things") + '</strong>. <a href="resources.html">Pick up where you left off <span class="arrow" aria-hidden="true">→</span></a>';
+      welcome.hidden = false;
+    }
+  }
+
+  // Landing: tap the hug for a kind word.
+  var hug = document.querySelector(".hug"), hugLine = document.querySelector(".hug-line");
+  if (hug && hugLine) {
+    var KIND = [
+      "This isn't a verdict on you.",
+      "Drink some water. Seriously.",
+      "You're allowed to take today off from all of this.",
+      "One small thing is enough for today.",
+      "Other people have been here, and they're OK now.",
+      "Go outside for ten minutes, if you can.",
+      "You've gotten back up before. You will again.",
+      "It's OK to be angry, sad, or relieved. Or all three.",
+      "Your worth was never your job title.",
+      "Text someone you like. Not about this, just to say hi."
+    ];
+    var ki = -1;
+    hug.addEventListener("click", function () {
+      var n; do { n = Math.floor(Math.random() * KIND.length); } while (n === ki && KIND.length > 1);
+      ki = n;
+      hug.classList.remove("squeeze"); void hug.offsetWidth; hug.classList.add("squeeze");
+      hugLine.classList.remove("fresh"); void hugLine.offsetWidth;
+      hugLine.textContent = KIND[n];
+      hugLine.classList.add("fresh", "said");
+    });
+  }
 
   // ---- Dates -> estimated deadlines ----
   var DAY = 86400000;
@@ -71,7 +145,7 @@
   }
   function tone(d) { var n = until(d); return n < 0 ? "past" : n <= 7 ? "soon" : "later"; }
 
-  function deadlines() {
+  function deadlines(reveal) {
     var v = function (k) { return parse(state[k]); };
     var worked = v("date-last-worked"), cover = v("date-coverage-ends"),
         sev = v("date-severance-deadline");
@@ -128,9 +202,18 @@
     events.sort(function (a, b) { return a.date - b.date; });
     var upcoming = events.filter(function (e) { return until(e.date) >= 0; });
     var past = events.filter(function (e) { return until(e.date) < 0; }).slice(-2);
-    past.concat(upcoming).forEach(function (e) {
+    var rows = past.slice();
+    if (past.length && upcoming.length) rows.push("today");
+    rows = rows.concat(upcoming);
+    rows.forEach(function (e, i) {
       var li = document.createElement("li");
-      li.className = tone(e.date);
+      if (reveal) { li.classList.add("reveal"); li.style.setProperty("--i", i); }
+      if (e === "today") {
+        li.classList.add("today-mark");
+        li.innerHTML = '<span class="when">' + fmt(today()) + '</span><span class="you"><span class="dot" aria-hidden="true"></span>Today</span><span class="rel"></span>';
+        list.appendChild(li); return;
+      }
+      li.classList.add(tone(e.date));
       var when = document.createElement("span"); when.className = "when"; when.textContent = fmt(e.date);
       var what = document.createElement("a"); what.href = (PAGE_OF[e.id] || "") + "#c-" + e.id; what.textContent = e.text;
       var r = document.createElement("span"); r.className = "rel"; r.textContent = rel(e.date);
@@ -245,6 +328,11 @@
     var text = src.innerText || src.textContent;
     var done = function (ok) {
       if (!status) return;
+      if (ok) {
+        var t = gBtn.querySelector(".ex-t");
+        gBtn.classList.add("copied"); t.textContent = "Copied ✓";
+        setTimeout(function () { gBtn.classList.remove("copied"); t.textContent = "Google Docs"; }, 2500);
+      }
       if (ok) status.innerHTML = 'Copied. <a href="https://docs.new" target="_blank" rel="noopener">Open a new Google Doc</a> and paste. Then select all and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>9</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>9</kbd> on Mac) to turn the bullets into checkboxes.';
       else status.textContent = "Couldn't copy automatically. Try the Word file and upload it to Google Drive.";
     };
@@ -294,7 +382,7 @@
   function refreshAll() {
     document.querySelectorAll(".item input").forEach(function (b) { b.checked = !!state[b.id]; });
     document.querySelectorAll("[data-key]").forEach(function (i) { i.value = state[i.dataset.key] || ""; });
-    update(); deadlines(); renderState();
+    update(); pageDone(false); deadlines(); renderState();
   }
   function clearKeys(test, msg) {
     var before = JSON.parse(JSON.stringify(state)), n = 0;
