@@ -91,12 +91,15 @@ TOPICS = [
        items=["m1","m2","m3","m4","m5","m6","m7"], sources=[]),
   dict(slug="story", title="References and your story", blurb="Lock in references and your wins.",
        intro="Do this while the work is still fresh in everyone's mind.",
-       items=["r1","r2","r3","r4"], sources=[]),
+       items=["r1","r2","r3","r4"], sources=[],
+       extra_title="Worth reading",
+       extra=[("Why is it so hard to find a job right now?","https://curatedambition.substack.com/p/why-is-it-so-hard-to-find-a-job-right-now","Curated Ambition, on Substack. Context for why this market feels so hard, so you can tell your story without blaming yourself.")]),
   dict(slug="job-search", title="Job search", blurb="Decide first, then search with focus.",
        intro="A focused search beats a wide one. Start with what you want.",
        items=["j1","j2","j3","j4","j5","j6"], sources=[],
-       extra=[("Why is it so hard to find a job right now?","https://curatedambition.substack.com/p/why-is-it-so-hard-to-find-a-job-right-now","Curated Ambition, on Substack. Context for why this market feels so hard."),
-              ("Jobright","https://jobright.ai","AI job matching across job boards, resume feedback, and help finding people at the companies you want.")]),
+       extra_title="Job boards worth a look",
+       extra=[("Jobright","https://jobright.ai","AI job matching across job boards, resume feedback, and help finding people at the companies you want."),
+              ("Ladders","https://www.theladders.com","A job board focused on higher-paying professional roles.")]),
   dict(slug="care", title="Taking care of yourself", blurb="Routine, limits, and people.",
        intro="The search is long. Pace yourself like it is. And see <a href=\"helped.html\">things that helped me</a>.",
        note="<strong>People may not know what to say.</strong> Some will say the wrong thing. Some will be helpful. Either way, don't pay too much attention. That's more about them than you.",
@@ -277,7 +280,7 @@ for i, t in enumerate(TOPICS):
     nxt = TOPICS[(i+1) % len(TOPICS)]
     extra = ""
     if t.get("extra"):
-        extra = '<div class="resources-box"><h2>Helpful reads and tools</h2><ul>' + "".join(
+        extra = '<div class="resources-box"><h2>' + t.get("extra_title", "Helpful reads and tools") + '</h2><ul>' + "".join(
             f'<li><a href="{u}">{html.escape(n)}</a><span>{html.escape(d)}</span></li>' for n,u,d in t["extra"]) + "</ul></div>"
     src = ""
     if t["sources"]:
@@ -420,6 +423,8 @@ def build_docx():
         d.add_paragraph(plain(t["intro"])).runs[0].italic = True
         for i in t["items"]:
             d.add_paragraph("☐  " + plain(ITEMS[i]))
+        if t.get("extra"):
+            d.add_paragraph(t.get("extra_title", "Helpful reads and tools")).runs[0].bold = True
         for n, u, desc in t.get("extra", []):
             d.add_paragraph(f"{n}: {u}")
         if t["sources"]:
