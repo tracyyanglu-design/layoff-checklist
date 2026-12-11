@@ -147,3 +147,39 @@ button{font-size:15px;padding:9px 16px}
   a{color:#000}
 }
 @media (max-width:600px){.landing{padding-top:24px}.landing h1{margin-bottom:14px}.landing-body p{font-size:16px;margin-bottom:8px}.cta-row{margin-top:16px}}
+
+/* State picker */
+.state-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 20px;margin:0 0 24px;border-radius:12px;background:var(--accent-soft)}
+.state-label{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.state-select{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.state-out{margin:0;font-size:15px}
+.hint.state{border-left-color:var(--accent);color:var(--ink)}
+.hint.state .state-select{font-size:14px;padding:3px 8px}
+
+/* Export */
+.export-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.ex-opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:inherit;cursor:pointer}
+.ex-opt:hover{border-color:var(--accent)}
+.ex-t{font-size:18px;font-weight:600}
+.ex-d{font-size:14px;color:var(--muted);line-height:1.45}
+.ex-status{min-height:24px;font-size:15px;margin:16px 0 0}
+.printable{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.print-title{font-size:28px;margin:0 0 4px}
+.print-sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.ex-topic{padding:16px 0 0}
+.ex-topic h2{font-size:18px;margin:0 0 4px}
+.ex-topic .item{padding:8px 0}
+.ex-topic .checks li{border:0}
+.ex-dates{display:grid;grid-template-columns:200px 1fr;gap:4px 16px;margin:0;font-size:15px}
+.ex-dates dt{color:var(--muted)}
+.ex-dates dd{margin:0}
+
+@media print{
+  .no-print,.foot{display:none}
+  .printable{margin:0;padding:0;border:0}
+  .narrow{padding:0;max-width:none}
+  .ex-topic{break-inside:avoid-page}
+  .item input{-webkit-print-color-adjust:exact;print-color-adjust:exact;border-color:#000}
+  .item input:checked + label{text-decoration:none;color:#000}
+  .hint{display:none}
+}

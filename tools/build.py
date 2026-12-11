@@ -99,6 +99,7 @@ TOPICS = [
               ("Jobright","https://jobright.ai","AI job matching across job boards, resume feedback, and help finding people at the companies you want.")]),
   dict(slug="care", title="Taking care of yourself", blurb="Routine, limits, and people.",
        intro="The search is long. Pace yourself like it is.",
+       note="<strong>People may not know what to say.</strong> Some will say the wrong thing. Some will be helpful. Either way, don't pay too much attention. That's more about them than you.",
        items=["t1","t2","t3","t4"],
        sources=[("988 Suicide & Crisis Lifeline","https://988lifeline.org/")]),
 ]
@@ -186,13 +187,10 @@ page("index", "", '''
   <p class="eyebrow">If you were just laid off</p>
   <h1>I'm sorry. This really sucks.</h1>
   <div class="landing-body">
-    <p>I've been here. I know the mix of shock, anger, relief, and dread that can all show up in one afternoon.</p>
-    <p><strong>This isn't a verdict on you.</strong> Layoffs are business decisions, usually made far from your work.</p>
-    <p><strong>You don't have to tell anyone today.</strong> Not your family, not LinkedIn. Tell people when you're ready.</p>
-    <p><strong>People may not know what to say.</strong> Some will say the wrong thing. Some will be helpful. Either way, don't pay too much attention. That's more about them than you.</p>
-    <p><strong>Take a minute to breathe.</strong> Feel your feelings, all of them. Try to be kind to yourself.</p>
-    <p><strong>You will get through this,</strong> because you are capable and bring immense value to a company.</p>
-    <p><strong>You don't have to figure it all out this week.</strong> Just the next small thing.</p>
+    <p>I've been here. <strong>This isn't a verdict on you.</strong></p>
+    <p>You don't have to tell anyone today, or figure it all out this week.</p>
+    <p><strong>Take a minute to breathe.</strong> Feel your feelings. Try to be kind to yourself.</p>
+    <p><strong>You will get through this.</strong></p>
   </div>
   <div class="cta-row">
     <a class="btn primary" href="start.html">Take one small step</a>
@@ -234,6 +232,7 @@ page("dates", "Your dates", '''
   <p class="lede">Add what you know. Leave the rest blank. You'll see what's coming up, and the same dates show up as reminders on the steps they affect.</p>
   <div class="dates">
     <div class="date-grid">
+      <label>Your state <select data-key="state" class="state-select"></select></label>
       <label>Last day worked <input type="date" data-key="date-last-worked"></label>
       <label>Health coverage ends <input type="date" data-key="date-coverage-ends"></label>
       <label>Severance signing deadline <input type="date" data-key="date-severance-deadline"></label>
@@ -265,8 +264,7 @@ page("resources", "Resources", f'''
     <a class="topic-card is-tool" href="dates.html"><span class="topic-title">Your dates</span><span class="topic-blurb">Turn your dates into a deadline list.</span></a>
   </div>
   <div class="toolbar">
-    <button type="button" id="copy-md">Copy the full checklist</button>
-    <span class="hint-text">Paste it into Notion, Google Docs, or Notes.</span>
+    <a class="btn primary" href="export.html">Save as PDF, Word, or Google Docs</a>
     <button type="button" id="reset" class="quiet">Clear my progress</button>
     <span id="status" role="status" aria-live="polite"></span>
   </div>
@@ -287,6 +285,8 @@ for i, t in enumerate(TOPICS):
   <p class="eyebrow"><a href="resources.html">Resources</a></p>
   <h1>{t["title"]}</h1>
   <p class="lede">{t["intro"]}</p>
+  {('<p class="enough">' + t["note"] + '</p>') if t.get("note") else ""}
+  {'<div class="state-box" data-state-box="' + t["slug"] + '"></div>' if t["slug"] in ("unemployment","health") else ""}
   <div class="group" id="{t["slug"]}-list"><p class="count-line"><span class="count"></span> done</p>{checks(t["items"])}</div>
   {extra}
   {src}
@@ -294,7 +294,123 @@ for i, t in enumerate(TOPICS):
 </section>
 ''', active="resources")
 
+# ---------------------------------------------------------------- states
+# Official state unemployment (UI) sites, and the state's own health insurance
+# marketplace where it runs one (otherwise HealthCare.gov). Reviewed Dec 2026.
+STATES = {
+ "AL": ("Alabama", "https://labor.alabama.gov/", None),
+ "AK": ("Alaska", "https://labor.alaska.gov/unemployment/", None),
+ "AZ": ("Arizona", "https://des.az.gov/services/employment/unemployment-individual", None),
+ "AR": ("Arkansas", "https://dws.arkansas.gov/", None),
+ "CA": ("California", "https://edd.ca.gov/", ("Covered California", "https://www.coveredca.com/")),
+ "CO": ("Colorado", "https://cdle.colorado.gov/unemployment", ("Connect for Health Colorado", "https://connectforhealthco.com/")),
+ "CT": ("Connecticut", "https://portal.ct.gov/dol", ("Access Health CT", "https://www.accesshealthct.com/")),
+ "DE": ("Delaware", "https://labor.delaware.gov/divisions/unemployment-insurance/", None),
+ "DC": ("District of Columbia", "https://does.dc.gov/", ("DC Health Link", "https://dchealthlink.com/")),
+ "FL": ("Florida", "https://www.floridajobs.org/", None),
+ "GA": ("Georgia", "https://dol.georgia.gov/", ("Georgia Access", "https://georgiaaccess.gov/")),
+ "HI": ("Hawaii", "https://labor.hawaii.gov/ui/", None),
+ "ID": ("Idaho", "https://www.labor.idaho.gov/", ("Your Health Idaho", "https://www.yourhealthidaho.org/")),
+ "IL": ("Illinois", "https://ides.illinois.gov/", ("Get Covered Illinois", "https://getcovered.illinois.gov/")),
+ "IN": ("Indiana", "https://www.in.gov/dwd/", None),
+ "IA": ("Iowa", "https://workforce.iowa.gov/", None),
+ "KS": ("Kansas", "https://www.dol.ks.gov/", None),
+ "KY": ("Kentucky", "https://kcc.ky.gov/", ("kynect", "https://kynect.ky.gov/")),
+ "LA": ("Louisiana", "https://www.laworks.net/", None),
+ "ME": ("Maine", "https://www.maine.gov/unemployment/", ("CoverME.gov", "https://www.coverme.gov/")),
+ "MD": ("Maryland", "https://labor.maryland.gov/employment/", ("Maryland Health Connection", "https://www.marylandhealthconnection.gov/")),
+ "MA": ("Massachusetts", "https://www.mass.gov/unemployment-insurance-ui-online", ("Massachusetts Health Connector", "https://www.mahealthconnector.org/")),
+ "MI": ("Michigan", "https://www.michigan.gov/leo/bureaus-agencies/uia", None),
+ "MN": ("Minnesota", "https://www.uimn.org/", ("MNsure", "https://www.mnsure.org/")),
+ "MS": ("Mississippi", "https://mdes.ms.gov/", None),
+ "MO": ("Missouri", "https://labor.mo.gov/", None),
+ "MT": ("Montana", "https://dli.mt.gov/", None),
+ "NE": ("Nebraska", "https://dol.nebraska.gov/", None),
+ "NV": ("Nevada", "https://detr.nv.gov/", ("Nevada Health Link", "https://www.nevadahealthlink.com/")),
+ "NH": ("New Hampshire", "https://www.nhes.nh.gov/", None),
+ "NJ": ("New Jersey", "https://myunemployment.nj.gov/", ("Get Covered New Jersey", "https://nj.gov/getcoverednj/")),
+ "NM": ("New Mexico", "https://www.dws.state.nm.us/", ("beWellnm", "https://www.bewellnm.com/")),
+ "NY": ("New York", "https://dol.ny.gov/", ("NY State of Health", "https://nystateofhealth.ny.gov/")),
+ "NC": ("North Carolina", "https://des.nc.gov/", None),
+ "ND": ("North Dakota", "https://www.jobsnd.com/", None),
+ "OH": ("Ohio", "https://unemployment.ohio.gov/", None),
+ "OK": ("Oklahoma", "https://oesc.ok.gov/", None),
+ "OR": ("Oregon", "https://unemployment.oregon.gov/", None),
+ "PA": ("Pennsylvania", "https://www.uc.pa.gov/", ("Pennie", "https://pennie.com/")),
+ "RI": ("Rhode Island", "https://dlt.ri.gov/", ("HealthSource RI", "https://healthsourceri.com/")),
+ "SC": ("South Carolina", "https://dew.sc.gov/", None),
+ "SD": ("South Dakota", "https://dlr.sd.gov/", None),
+ "TN": ("Tennessee", "https://www.tn.gov/workforce.html", None),
+ "TX": ("Texas", "https://www.twc.texas.gov/", None),
+ "UT": ("Utah", "https://jobs.utah.gov/", None),
+ "VT": ("Vermont", "https://labor.vermont.gov/", ("Vermont Health Connect", "https://healthconnect.vermont.gov/")),
+ "VA": ("Virginia", "https://www.vec.virginia.gov/", ("Virginia's Insurance Marketplace", "https://marketplace.virginia.gov/")),
+ "WA": ("Washington", "https://esd.wa.gov/", ("Washington Healthplanfinder", "https://www.wahealthplanfinder.org/")),
+ "WV": ("West Virginia", "https://workforcewv.org/", None),
+ "WI": ("Wisconsin", "https://dwd.wisconsin.gov/uiben/", None),
+ "WY": ("Wyoming", "https://www.wyomingworkforce.org/", None),
+}
+
+# ---------------------------------------------------------------- export page
+topic_blocks = "".join(
+    f'<section class="ex-topic"><h2>{t["title"]}</h2>{checks(t["items"])}</section>' for t in TOPICS)
+page("export", "Save or share", f"""
+<section class="narrow export">
+  <div class="no-print">
+    <p class="eyebrow"><a href="resources.html">Resources</a></p>
+    <h1>Save it, print it, or make it yours.</h1>
+    <p class="lede">Take the full checklist with you, including your checkmarks and dates.</p>
+    <div class="export-options">
+      <button type="button" class="ex-opt" id="ex-pdf"><span class="ex-t">PDF</span><span class="ex-d">Opens your print window. Choose "Save as PDF".</span></button>
+      <a class="ex-opt" id="ex-docx" href="layoff-checklist.docx" download><span class="ex-t">Word (.docx)</span><span class="ex-d">A blank copy to fill in. Opens in Word or Pages.</span></a>
+      <button type="button" class="ex-opt" id="ex-gdocs"><span class="ex-t">Google Docs</span><span class="ex-d">Copies the checklist with your progress, then opens a new doc so you can paste.</span></button>
+    </div>
+    <p id="status" class="ex-status" role="status" aria-live="polite"></p>
+    <p class="aside">You can also upload the Word file to Google Drive and choose Open with Google Docs.</p>
+  </div>
+  <div class="printable" id="printable">
+    <h1 class="print-title">Laid off? A first-month checklist</h1>
+    <p class="print-sub">Not legal, tax, or financial advice. Rules differ by state and employer.</p>
+    <section class="ex-topic"><h2>Your key dates</h2><dl class="ex-dates" id="ex-dates"></dl></section>
+    {topic_blocks}
+  </div>
+</section>
+""", active="resources")
+
+# ---------------------------------------------------------------- Word file
+def build_docx():
+    try:
+        import docx
+        from docx.shared import Pt, RGBColor
+    except ImportError:
+        print("python-docx not installed; skipping layoff-checklist.docx")
+        return
+    import re
+    def plain(h): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h)).replace("&amp;", "&").strip()
+    d = docx.Document()
+    st = d.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(11)
+    d.add_heading("Laid off? A first-month checklist", 0)
+    d.add_paragraph("A plain checklist for the first weeks after a layoff in the US. Delete what doesn't apply. Rules differ by state and employer, so treat this as a map, not legal or financial advice.")
+    d.add_heading("Your key dates", 1)
+    for lbl in ["Your state", "Last day worked", "Health coverage ends", "Severance signing deadline", "Unemployment filed", "Certification day"]:
+        d.add_paragraph(f"{lbl}: ______________")
+    for t in TOPICS:
+        d.add_heading(t["title"], 1)
+        d.add_paragraph(plain(t["intro"])).runs[0].italic = True
+        for i in t["items"]:
+            d.add_paragraph("☐  " + plain(ITEMS[i]))
+        for n, u, desc in t.get("extra", []):
+            d.add_paragraph(f"{n}: {u}")
+        if t["sources"]:
+            p = d.add_paragraph(); r = p.add_run("Sources: " + "; ".join(f"{n} ({u})" for n, u in t["sources"])); r.font.size = Pt(9); r.font.color.rgb = RGBColor(0x5d, 0x58, 0x66)
+    d.add_paragraph()
+    p = d.add_paragraph(); r = p.add_run("Not legal, tax, or financial advice. Find your state's unemployment office: https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx"); r.font.size = Pt(9)
+    d.core_properties.title = "Laid off? A first-month checklist"
+    d.save(ROOT / "layoff-checklist.docx")
+build_docx()
+
 # Data for the copy button and progress counts.
-data = {"topics": [{"slug": t["slug"], "title": t["title"], "items": [{"id": i, "text": ITEMS[i]} for i in t["items"]]} for t in TOPICS]}
+data = {"states": {k: {"name": v[0], "ui": v[1], "mkt": (list(v[2]) if v[2] else None)} for k, v in STATES.items()},
+        "topics": [{"slug": t["slug"], "title": t["title"], "items": [{"id": i, "text": ITEMS[i]} for i in t["items"]]} for t in TOPICS]}
 (ROOT / "data.js").write_text("window.LAYOFF_DATA = " + json.dumps(data, indent=1) + ";\n")
-print("built", len(STAGES) + len(TOPICS) + 4, "pages")
+print("built", len(STAGES) + len(TOPICS) + 5, "pages")

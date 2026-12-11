@@ -161,7 +161,112 @@
 
 
   var status = document.getElementById("status");
-  function say(msg) { if (!status) return; status.textContent = msg; setTimeout(function () { status.textContent = ""; }, 3000); }
+  function say(msg) { if (!status) return; status.textContent = msg; setTimeout(function () { status.textContent = ""; }, 6000); }
+
+  // ---- State picker ----
+  var STATES = DATA.states || {};
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function stateOptions(sel) {
+    var html = '<option value="">Choose your state</option>';
+    Object.keys(STATES).sort(function (a, b) { return STATES[a].name.localeCompare(STATES[b].name); })
+      .forEach(function (k) { html += '<option value="' + k + '">' + esc(STATES[k].name) + "</option>"; });
+    sel.innerHTML = html;
+    sel.value = state.state || "";
+  }
+  function picker() {
+    var sel = document.createElement("select");
+    sel.className = "state-select"; sel.setAttribute("aria-label", "Your state");
+    stateOptions(sel);
+    sel.addEventListener("change", function () { setState(sel.value); });
+    return sel;
+  }
+  function setState(v) {
+    state.state = v; save();
+    document.querySelectorAll(".state-select").forEach(function (s) { s.value = v; });
+    renderState();
+  }
+  function uiLink(st) { return '<a href="' + st.ui + '" target="_blank" rel="noopener">' + esc(st.name) + "'s unemployment office</a>"; }
+  function mktLine(st) {
+    return st.mkt
+      ? esc(st.name) + ' runs its own marketplace: <a href="' + st.mkt[1] + '" target="_blank" rel="noopener">' + esc(st.mkt[0]) + "</a>."
+      : esc(st.name) + ' uses <a href="https://www.healthcare.gov/" target="_blank" rel="noopener">HealthCare.gov</a>.';
+  }
+  function renderState() {
+    var st = STATES[state.state];
+    document.querySelectorAll("[data-state-box]").forEach(function (box) {
+      box.innerHTML = "";
+      var lab = document.createElement("label"); lab.className = "state-label"; lab.textContent = "Your state";
+      var sel = picker(); lab.appendChild(sel); box.appendChild(lab);
+      var out = document.createElement("p"); out.className = "state-out";
+      if (st) out.innerHTML = box.dataset.stateBox === "health" ? mktLine(st) : "File and certify with " + uiLink(st) + ".";
+      else out.textContent = box.dataset.stateBox === "health" ? "Pick your state to see where you'd enroll." : "Pick your state to get a direct link to your unemployment office.";
+      box.appendChild(out);
+    });
+    document.querySelectorAll(".hint.state").forEach(function (h) { h.remove(); });
+    function add(id, html, withPicker) {
+      var box = document.getElementById("c-" + id); if (!box) return;
+      var p = document.createElement("p"); p.className = "hint state";
+      p.innerHTML = html;
+      if (withPicker) { p.appendChild(document.createTextNode(" ")); p.appendChild(picker()); }
+      box.parentNode.appendChild(p);
+    }
+    var hasBox = document.querySelector("[data-state-box]");
+    if (hasBox) return;
+    if (st) {
+      add(document.getElementById("c-u1") ? "u1" : "u2", "Your state: " + uiLink(st) + ".");
+      add("h3", mktLine(st));
+    } else {
+      add(document.getElementById("c-u1") ? "u1" : "u2", "Your state: ", true);
+    }
+  }
+  document.querySelectorAll("select[data-key=state]").forEach(function (sel) {
+    stateOptions(sel);
+    sel.addEventListener("change", function () { setState(sel.value); });
+  });
+  renderState();
+
+  // ---- Export page ----
+  var exDates = document.getElementById("ex-dates");
+  if (exDates) {
+    var labels = [["state", "Your state"], ["date-last-worked", "Last day worked"], ["date-coverage-ends", "Health coverage ends"], ["date-severance-deadline", "Severance signing deadline"], ["date-ui-filed", "Unemployment filed"], ["text-cert-day", "Certification day"]];
+    labels.forEach(function (l) {
+      var v = state[l[0]];
+      if (l[0] === "state" && v && STATES[v]) v = STATES[v].name;
+      else if (v && /^\d{4}-\d{2}-\d{2}$/.test(v)) v = fmt(parse(v));
+      var dt = document.createElement("dt"); dt.textContent = l[1];
+      var dd = document.createElement("dd"); dd.textContent = v || "______________";
+      exDates.appendChild(dt); exDates.appendChild(dd);
+    });
+  }
+  var pdfBtn = document.getElementById("ex-pdf");
+  if (pdfBtn) pdfBtn.addEventListener("click", function () { window.print(); });
+  var gBtn = document.getElementById("ex-gdocs");
+  if (gBtn) gBtn.addEventListener("click", function () {
+    var src = document.getElementById("printable").cloneNode(true);
+    src.querySelectorAll(".item").forEach(function (it) {
+      var on = it.querySelector("input").checked;
+      var p = document.createElement("p");
+      p.textContent = (on ? "☑ " : "☐ ") + it.querySelector("label").textContent.replace(/\s+/g, " ").trim();
+      it.parentNode.replaceChild(p, it);
+    });
+    src.querySelectorAll(".hint").forEach(function (h) { h.remove(); });
+    var htmlDoc = "<html><body>" + src.innerHTML + "</body></html>";
+    var text = src.innerText || src.textContent;
+    var done = function (ok) {
+      if (!status) return;
+      if (ok) status.innerHTML = 'Copied. <a href="https://docs.new" target="_blank" rel="noopener">Open a new Google Doc</a> and paste (Ctrl+V or Cmd+V).';
+      else status.textContent = "Couldn't copy automatically. Try the Word file and upload it to Google Drive.";
+    };
+    try {
+      if (window.ClipboardItem && navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.write([new ClipboardItem({
+          "text/html": new Blob([htmlDoc], { type: "text/html" }),
+          "text/plain": new Blob([text], { type: "text/plain" })
+        })]).then(function () { done(true); }, function () { done(false); });
+      } else { done(false); }
+    } catch (e) { done(false); }
+  });
+
 
   function strip(h) { var d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); }
   function toMarkdown() {

@@ -1,0 +1,30 @@
+name: Check links
+
+# Checks every external link in the site (state offices, sources) and lists
+# any that fail. Runs monthly and on demand from the Actions tab.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 14 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check external links
+        run: |
+          grep -ohE 'https?://[^"'"'"' )<>]+' tools/build.py | sort -u > urls.txt
+          fail=0
+          while read -r u; do
+            code=$(curl -s -o /dev/null -L --max-time 25 -A "Mozilla/5.0 (link check)" -w '%{http_code}' "$u" || echo 000)
+            echo "$code $u"
+            case "$code" in
+              2*|3*|403|429) ;;
+              *) echo "::warning title=Link may be broken::$code $u"; fail=1 ;;
+            esac
+          done < urls.txt
+          exit $fail

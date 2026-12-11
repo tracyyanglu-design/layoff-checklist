@@ -1,4 +1,324 @@
 window.LAYOFF_DATA = {
+ "states": {
+  "AL": {
+   "name": "Alabama",
+   "ui": "https://labor.alabama.gov/",
+   "mkt": null
+  },
+  "AK": {
+   "name": "Alaska",
+   "ui": "https://labor.alaska.gov/unemployment/",
+   "mkt": null
+  },
+  "AZ": {
+   "name": "Arizona",
+   "ui": "https://des.az.gov/services/employment/unemployment-individual",
+   "mkt": null
+  },
+  "AR": {
+   "name": "Arkansas",
+   "ui": "https://dws.arkansas.gov/",
+   "mkt": null
+  },
+  "CA": {
+   "name": "California",
+   "ui": "https://edd.ca.gov/",
+   "mkt": [
+    "Covered California",
+    "https://www.coveredca.com/"
+   ]
+  },
+  "CO": {
+   "name": "Colorado",
+   "ui": "https://cdle.colorado.gov/unemployment",
+   "mkt": [
+    "Connect for Health Colorado",
+    "https://connectforhealthco.com/"
+   ]
+  },
+  "CT": {
+   "name": "Connecticut",
+   "ui": "https://portal.ct.gov/dol",
+   "mkt": [
+    "Access Health CT",
+    "https://www.accesshealthct.com/"
+   ]
+  },
+  "DE": {
+   "name": "Delaware",
+   "ui": "https://labor.delaware.gov/divisions/unemployment-insurance/",
+   "mkt": null
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "ui": "https://does.dc.gov/",
+   "mkt": [
+    "DC Health Link",
+    "https://dchealthlink.com/"
+   ]
+  },
+  "FL": {
+   "name": "Florida",
+   "ui": "https://www.floridajobs.org/",
+   "mkt": null
+  },
+  "GA": {
+   "name": "Georgia",
+   "ui": "https://dol.georgia.gov/",
+   "mkt": [
+    "Georgia Access",
+    "https://georgiaaccess.gov/"
+   ]
+  },
+  "HI": {
+   "name": "Hawaii",
+   "ui": "https://labor.hawaii.gov/ui/",
+   "mkt": null
+  },
+  "ID": {
+   "name": "Idaho",
+   "ui": "https://www.labor.idaho.gov/",
+   "mkt": [
+    "Your Health Idaho",
+    "https://www.yourhealthidaho.org/"
+   ]
+  },
+  "IL": {
+   "name": "Illinois",
+   "ui": "https://ides.illinois.gov/",
+   "mkt": [
+    "Get Covered Illinois",
+    "https://getcovered.illinois.gov/"
+   ]
+  },
+  "IN": {
+   "name": "Indiana",
+   "ui": "https://www.in.gov/dwd/",
+   "mkt": null
+  },
+  "IA": {
+   "name": "Iowa",
+   "ui": "https://workforce.iowa.gov/",
+   "mkt": null
+  },
+  "KS": {
+   "name": "Kansas",
+   "ui": "https://www.dol.ks.gov/",
+   "mkt": null
+  },
+  "KY": {
+   "name": "Kentucky",
+   "ui": "https://kcc.ky.gov/",
+   "mkt": [
+    "kynect",
+    "https://kynect.ky.gov/"
+   ]
+  },
+  "LA": {
+   "name": "Louisiana",
+   "ui": "https://www.laworks.net/",
+   "mkt": null
+  },
+  "ME": {
+   "name": "Maine",
+   "ui": "https://www.maine.gov/unemployment/",
+   "mkt": [
+    "CoverME.gov",
+    "https://www.coverme.gov/"
+   ]
+  },
+  "MD": {
+   "name": "Maryland",
+   "ui": "https://labor.maryland.gov/employment/",
+   "mkt": [
+    "Maryland Health Connection",
+    "https://www.marylandhealthconnection.gov/"
+   ]
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "ui": "https://www.mass.gov/unemployment-insurance-ui-online",
+   "mkt": [
+    "Massachusetts Health Connector",
+    "https://www.mahealthconnector.org/"
+   ]
+  },
+  "MI": {
+   "name": "Michigan",
+   "ui": "https://www.michigan.gov/leo/bureaus-agencies/uia",
+   "mkt": null
+  },
+  "MN": {
+   "name": "Minnesota",
+   "ui": "https://www.uimn.org/",
+   "mkt": [
+    "MNsure",
+    "https://www.mnsure.org/"
+   ]
+  },
+  "MS": {
+   "name": "Mississippi",
+   "ui": "https://mdes.ms.gov/",
+   "mkt": null
+  },
+  "MO": {
+   "name": "Missouri",
+   "ui": "https://labor.mo.gov/",
+   "mkt": null
+  },
+  "MT": {
+   "name": "Montana",
+   "ui": "https://dli.mt.gov/",
+   "mkt": null
+  },
+  "NE": {
+   "name": "Nebraska",
+   "ui": "https://dol.nebraska.gov/",
+   "mkt": null
+  },
+  "NV": {
+   "name": "Nevada",
+   "ui": "https://detr.nv.gov/",
+   "mkt": [
+    "Nevada Health Link",
+    "https://www.nevadahealthlink.com/"
+   ]
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "ui": "https://www.nhes.nh.gov/",
+   "mkt": null
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "ui": "https://myunemployment.nj.gov/",
+   "mkt": [
+    "Get Covered New Jersey",
+    "https://nj.gov/getcoverednj/"
+   ]
+  },
+  "NM": {
+   "name": "New Mexico",
+   "ui": "https://www.dws.state.nm.us/",
+   "mkt": [
+    "beWellnm",
+    "https://www.bewellnm.com/"
+   ]
+  },
+  "NY": {
+   "name": "New York",
+   "ui": "https://dol.ny.gov/",
+   "mkt": [
+    "NY State of Health",
+    "https://nystateofhealth.ny.gov/"
+   ]
+  },
+  "NC": {
+   "name": "North Carolina",
+   "ui": "https://des.nc.gov/",
+   "mkt": null
+  },
+  "ND": {
+   "name": "North Dakota",
+   "ui": "https://www.jobsnd.com/",
+   "mkt": null
+  },
+  "OH": {
+   "name": "Ohio",
+   "ui": "https://unemployment.ohio.gov/",
+   "mkt": null
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "ui": "https://oesc.ok.gov/",
+   "mkt": null
+  },
+  "OR": {
+   "name": "Oregon",
+   "ui": "https://unemployment.oregon.gov/",
+   "mkt": null
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "ui": "https://www.uc.pa.gov/",
+   "mkt": [
+    "Pennie",
+    "https://pennie.com/"
+   ]
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "ui": "https://dlt.ri.gov/",
+   "mkt": [
+    "HealthSource RI",
+    "https://healthsourceri.com/"
+   ]
+  },
+  "SC": {
+   "name": "South Carolina",
+   "ui": "https://dew.sc.gov/",
+   "mkt": null
+  },
+  "SD": {
+   "name": "South Dakota",
+   "ui": "https://dlr.sd.gov/",
+   "mkt": null
+  },
+  "TN": {
+   "name": "Tennessee",
+   "ui": "https://www.tn.gov/workforce.html",
+   "mkt": null
+  },
+  "TX": {
+   "name": "Texas",
+   "ui": "https://www.twc.texas.gov/",
+   "mkt": null
+  },
+  "UT": {
+   "name": "Utah",
+   "ui": "https://jobs.utah.gov/",
+   "mkt": null
+  },
+  "VT": {
+   "name": "Vermont",
+   "ui": "https://labor.vermont.gov/",
+   "mkt": [
+    "Vermont Health Connect",
+    "https://healthconnect.vermont.gov/"
+   ]
+  },
+  "VA": {
+   "name": "Virginia",
+   "ui": "https://www.vec.virginia.gov/",
+   "mkt": [
+    "Virginia's Insurance Marketplace",
+    "https://marketplace.virginia.gov/"
+   ]
+  },
+  "WA": {
+   "name": "Washington",
+   "ui": "https://esd.wa.gov/",
+   "mkt": [
+    "Washington Healthplanfinder",
+    "https://www.wahealthplanfinder.org/"
+   ]
+  },
+  "WV": {
+   "name": "West Virginia",
+   "ui": "https://workforcewv.org/",
+   "mkt": null
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "ui": "https://dwd.wisconsin.gov/uiben/",
+   "mkt": null
+  },
+  "WY": {
+   "name": "Wyoming",
+   "ui": "https://www.wyomingworkforce.org/",
+   "mkt": null
+  }
+ },
  "topics": [
   {
    "slug": "unemployment",

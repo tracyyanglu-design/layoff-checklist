@@ -24,12 +24,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install python-docx
+        run: pip install python-docx
       - name: Build pages
         run: python3 tools/build.py
       - name: Collect site files
         run: |
           mkdir _site
-          cp *.html *.js style.css .nojekyll _site/
+          cp *.html *.js *.docx style.css .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
