@@ -1,0 +1,298 @@
+"""Builds the static pages from the content below.
+
+Run from the repo root:  python3 tools/build.py
+Edit copy here, then rebuild. The generated .html files are committed so
+GitHub Pages can serve them without a build step.
+"""
+import json, html, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "Layoff checklist"
+
+# ---------------------------------------------------------------- items
+# Stable ids: progress is saved in the browser by these ids, so don't rename them.
+ITEMS = {
+  # First steps / severance
+  "f1": "Breathe. Nothing here has to happen in the next hour.",
+  "f2": "Save what's yours before access goes away: your own pay stubs, benefits info, reviews, and contacts. Don't take company files.",
+  "f3": 'Write down <a href="dates.html">your key dates</a>. The site turns them into deadlines.',
+  "f4": "Ask HR to put anything verbal in writing: final pay, PTO payout, severance terms, and when benefits end.",
+  "f5": 'Don\'t rush to sign severance. If you\'re 40 or older, US law usually gives you at least 21 days to review (45 in a group layoff) and 7 days to revoke after signing (<a href="https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements">EEOC</a>).',
+  "f6": "Tell people when you're ready. Not before.",
+  # Unemployment
+  "u1": 'Find your state\'s unemployment office with the <a href="https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx">CareerOneStop Benefits Finder</a> (US Department of Labor).',
+  "u2": "File for unemployment as soon as you can, even if you're getting severance. In most states your claim starts the week you file.",
+  "u3": "Learn your routine. Most states have you certify (claim) every week or two. Put it on your calendar.",
+  "u4": "Know the deadline for each certification. Missing it can cost you that week.",
+  "u5": "Report severance, PTO payout, and any work or income exactly as your state asks. Under-reporting can mean repayment and penalties.",
+  "u6": "Start a work search log: date, company, role, how you applied, and the result. Most states require a set number each week.",
+  "u7": "Screenshot every confirmation and save every letter.",
+  "u8": "If you get a denial or overpayment notice, find the appeal deadline right away. It's often short.",
+  "u9": 'Decide on tax withholding. Benefits are taxable, and you can usually have 10% withheld (<a href="https://www.irs.gov/individuals/employees/unemployment-compensation">IRS</a>).',
+  # Health
+  "h1": "Find out the exact date your health coverage ends.",
+  "h2": '<strong>COBRA</strong> keeps your exact plan, but you pay the full premium plus up to 2%. You get at least 60 days to elect it, and coverage is retroactive if you do (<a href="https://www.dol.gov/general/topic/health-plans/cobra">DOL</a>).',
+  "h3": '<strong>Marketplace:</strong> losing job-based coverage opens a Special Enrollment Period. You have 60 days after coverage ends to enroll, and you can apply up to 60 days early (<a href="https://www.healthcare.gov/have-job-based-coverage/if-you-lose-job-based-coverage/">HealthCare.gov</a>). Lower income this year may mean lower premiums.',
+  "h4": "Check a partner's employer plan. Losing coverage usually counts as a qualifying event there too.",
+  "h5": "Spend down FSA money before it ends. HSA money is yours to keep.",
+  "h6": "Book appointments and refills while your current plan is still active.",
+  # Money
+  "m1": "Write a bare-bones monthly budget and figure out your runway in months.",
+  "m2": "Cancel or pause subscriptions you won't miss.",
+  "m3": "Call lenders or your landlord early if a payment will be tight. Early calls get better options.",
+  "m4": "Leave your 401(k) where it is or roll it over. Cashing out usually means taxes and penalties.",
+  "m5": "Check for unvested equity, ESPP balances, and any deadline to exercise stock options.",
+  "m6": "Ask whether life or disability insurance can be converted or carried with you.",
+  "m7": "Expect a W-2 from your employer and a 1099-G from your state at tax time.",
+  # Paperwork
+  "p1": "Separation or layoff letter",
+  "p2": "Severance agreement, signed copy",
+  "p3": "Final pay stubs and PTO payout",
+  "p4": "Benefits end notices and COBRA paperwork",
+  "p5": "Unemployment confirmations and letters",
+  "p6": "Work search log",
+  # References / story
+  "r1": "Ask two or three people to be references while your work is fresh. Get their personal emails.",
+  "r2": "Ask HR what they'll confirm to future employers. Often it's just dates and title.",
+  "r3": "Write down your wins and numbers now, before you forget them.",
+  "r4": 'Write one neutral line for interviews, like "My role was cut in a company-wide layoff." Then talk about what you want next.',
+  # Job search
+  "j1": "Before you apply anywhere, take a week to decide what you want next: role, level, domain, and how you want to work.",
+  "j2": "Update your resume and LinkedIn.",
+  "j3": "Pick a short list of target companies instead of applying everywhere.",
+  "j4": 'Message your network with a specific ask, not just "I\'m looking."',
+  "j5": "Set up one tracker for applications. It can double as your work search log.",
+  "j6": 'Use free help. Your local <a href="https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx">American Job Center</a> offers career coaching and training at no cost.',
+  # Care
+  "t1": "Keep a simple daily routine: a wake time, a walk, a stopping point.",
+  "t2": "Set job search hours. It's a job, not your whole day.",
+  "t3": "Talk to someone: a friend, a former coworker, a therapist. Ask whether your EAP still covers sessions after you leave.",
+  "t4": 'This can hit hard. If you\'re struggling, call or text <a href="https://988lifeline.org/">988</a> in the US.',
+}
+
+# ---------------------------------------------------------------- topics (resources)
+TOPICS = [
+  dict(slug="unemployment", title="Unemployment benefits", blurb="File, certify, and keep a log.",
+       intro="File even if you're getting severance. Let your state decide what you qualify for.",
+       items=["u1","u2","u3","u4","u5","u6","u7","u8","u9"],
+       sources=[("CareerOneStop: Unemployment Benefits Finder","https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx"),
+                ("IRS: Unemployment compensation","https://www.irs.gov/individuals/employees/unemployment-compensation")]),
+  dict(slug="health", title="Health insurance", blurb="COBRA or the Marketplace, and the 60-day windows.",
+       intro="You usually have two paths. Compare both before you choose.",
+       items=["h1","h2","h3","h4","h5","h6"],
+       sources=[("US Department of Labor: COBRA","https://www.dol.gov/general/topic/health-plans/cobra"),
+                ("HealthCare.gov: If you lose job-based coverage","https://www.healthcare.gov/have-job-based-coverage/if-you-lose-job-based-coverage/")]),
+  dict(slug="severance", title="Severance and paperwork", blurb="What to ask, what to keep.",
+       intro="Get things in writing, take your time on anything you sign, and keep one folder.",
+       items=["f4","f5","p1","p2","p3","p4","p5","p6"],
+       sources=[("EEOC: Waivers in severance agreements","https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements")]),
+  dict(slug="money", title="Money", blurb="Runway, retirement, equity, taxes.",
+       intro="Know your runway. Then protect the things that have deadlines.",
+       items=["m1","m2","m3","m4","m5","m6","m7"], sources=[]),
+  dict(slug="story", title="References and your story", blurb="Lock in references and your wins.",
+       intro="Do this while the work is still fresh in everyone's mind.",
+       items=["r1","r2","r3","r4"], sources=[]),
+  dict(slug="job-search", title="Job search", blurb="Decide first, then search with focus.",
+       intro="A focused search beats a wide one. Start with what you want.",
+       items=["j1","j2","j3","j4","j5","j6"], sources=[],
+       extra=[("Why is it so hard to find a job right now?","https://curatedambition.substack.com/p/why-is-it-so-hard-to-find-a-job-right-now","Curated Ambition, on Substack. Context for why this market feels so hard."),
+              ("Jobright","https://jobright.ai","AI job matching across job boards, resume feedback, and help finding people at the companies you want.")]),
+  dict(slug="care", title="Taking care of yourself", blurb="Routine, limits, and people.",
+       intro="The search is long. Pace yourself like it is.",
+       items=["t1","t2","t3","t4"],
+       sources=[("988 Suicide & Crisis Lifeline","https://988lifeline.org/")]),
+]
+
+# ---------------------------------------------------------------- stages
+STAGES = [
+  dict(slug="coming", label="It's coming", sub="I've been told, but I'm still working",
+       title="You've been told. Use the time you have.",
+       lede="You still have access, benefits, and coworkers. A few small moves now make the weeks after easier.",
+       items=["f2","f4","h1","h6","r1"],
+       enough="That's it for now. Keep doing your job as well as you can stand to, and be kind to yourself.",
+       next=("today", "After your last day")),
+  dict(slug="today", label="Today or yesterday", sub="It just happened",
+       title="Today, just a few things. Then rest.",
+       lede="You don't need a plan yet. You need a few dates written down and a good night's sleep.",
+       items=["f1","f2","f3","u2","f5"],
+       enough="That's enough for today. Really. The rest can wait until tomorrow.",
+       next=("weeks", "Over the next week or two")),
+  dict(slug="weeks", label="In the last week or two", sub="The dust is settling",
+       title="This week: protect your income and your health coverage.",
+       lede="These are the steps with real deadlines. Get them moving, and the rest gets quieter.",
+       items=["u2","u3","h3","f5","m1"],
+       enough="Once these are moving, you've done the hard part.",
+       next=("later", "A few weeks in")),
+  dict(slug="later", label="A month or more ago", sub="I'm in it now",
+       title="A few weeks in: steady the routine, then look ahead.",
+       lede="The urgent stuff is behind you. Now it's about pace, and about choosing what's next on purpose.",
+       items=["u4","m5","r3","j1","t2"],
+       enough="You're further along than it feels.",
+       next=("resources", "Everything else, by topic")),
+]
+
+# ---------------------------------------------------------------- page chrome
+def nav(active):
+    links = [("start.html","Start here","start"),("dates.html","Your dates","dates"),("resources.html","Resources","resources")]
+    lis = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if k==active else ""}>{t}</a></li>' for h,t,k in links)
+    return f'''<nav class="navbar" aria-label="Site">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">{SITE}</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">{lis}</ul>
+  </div>
+  <div class="nav-bar" title="Your overall progress" aria-hidden="true"><span id="nav-bar"></span></div>
+</nav>'''
+
+FOOT = '''<footer class="foot">
+  <p>Not legal, tax, or financial advice. Rules differ by state and employer, so check your own paperwork and your state's site. Your progress and dates stay in this browser only.</p>
+  <p>Made by <a href="https://www.tracylu.com">Tracy Lu</a>. It's what I wish I'd had after my own layoff. Last reviewed December 2026.</p>
+</footer>'''
+
+def page(name, title, body, active="", cls="", desc="A gentle, step-by-step guide for the first weeks after a layoff in the US."):
+    t = SITE if name=="index" else f"{title} · {SITE}"
+    doc = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(t)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(t)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="{cls}">
+<a class="skip" href="#main">Skip to content</a>
+{nav(active)}
+<main id="main">
+{body}
+</main>
+{FOOT}
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+'''
+    (ROOT / f"{name}.html").write_text(doc)
+
+def checks(ids):
+    return '<ul class="checks">' + "".join(f'<li data-id="{i}">{ITEMS[i]}</li>' for i in ids) + "</ul>"
+
+# ---------------------------------------------------------------- pages
+page("index", "", '''
+<section class="landing">
+  <p class="eyebrow">If you were just laid off</p>
+  <h1>I'm sorry. This sucks.</h1>
+  <div class="landing-body">
+    <p>I've been here. I know the mix of shock, anger, relief, and dread that can all show up in one afternoon.</p>
+    <p><strong>This isn't a verdict on you.</strong> Layoffs are business decisions, usually made far from your work.</p>
+    <p><strong>You don't have to tell anyone today.</strong> Not your family, not LinkedIn. Tell people when you're ready.</p>
+    <p><strong>People may not know what to say.</strong> Some will say the wrong thing. That's about them, not you.</p>
+    <p><strong>You don't have to figure it all out this week.</strong> Just the next small thing.</p>
+  </div>
+  <div class="cta-row">
+    <a class="btn primary" href="start.html">Take one small step</a>
+    <a class="btn quiet" href="resources.html">Go straight to resources</a>
+  </div>
+</section>
+''', cls="is-landing",
+ desc="I'm sorry. This sucks. A gentle, step-by-step guide for the first weeks after a layoff in the US.")
+
+stage_cards = "".join(f'''<a class="choice" href="{s["slug"]}.html"><span class="choice-label">{s["label"]}</span><span class="choice-sub">{s["sub"]}</span><span class="arrow" aria-hidden="true">→</span></a>''' for s in STAGES)
+page("start", "Start here", f'''
+<section class="narrow">
+  <p class="eyebrow">Start here</p>
+  <h1>When did it happen?</h1>
+  <p class="lede">Pick the closest one. You'll get only the few steps that matter right now.</p>
+  <div class="choices">{stage_cards}</div>
+  <p class="aside">Not sure? <a href="today.html">Start with today</a>. You can't pick wrong.</p>
+</section>
+''', active="start")
+
+for i, s in enumerate(STAGES):
+    nslug, nlabel = s["next"]
+    page(s["slug"], s["label"], f'''
+<section class="narrow stage">
+  <p class="eyebrow"><a href="start.html">When did it happen?</a> · {s["label"]}</p>
+  <h1>{s["title"]}</h1>
+  <p class="lede">{s["lede"]}</p>
+  <div class="group">{checks(s["items"])}</div>
+  <p class="enough">{s["enough"]}</p>
+  <a class="next-card" href="{nslug}.html"><span class="next-k">Next</span><span class="next-t">{nlabel}</span><span class="arrow" aria-hidden="true">→</span></a>
+  <p class="aside">Or browse <a href="resources.html">all resources by topic</a>.</p>
+</section>
+''', active="start")
+
+page("dates", "Your dates", '''
+<section class="narrow">
+  <p class="eyebrow">Your dates</p>
+  <h1>Turn your dates into deadlines.</h1>
+  <p class="lede">Add what you know. Leave the rest blank. You'll see what's coming up, and the same dates show up as reminders on the steps they affect.</p>
+  <div class="dates">
+    <div class="date-grid">
+      <label>Last day worked <input type="date" data-key="date-last-worked"></label>
+      <label>Health coverage ends <input type="date" data-key="date-coverage-ends"></label>
+      <label>Severance signing deadline <input type="date" data-key="date-severance-deadline"></label>
+      <label>Unemployment filed <input type="date" data-key="date-ui-filed"></label>
+      <label>Certification day
+        <select data-key="text-cert-day">
+          <option value="">Choose a day</option>
+          <option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div id="timeline" class="timeline" hidden>
+    <h2>Coming up</h2>
+    <ol id="timeline-list"></ol>
+    <p class="fine">Estimates from common federal rules and typical state practice. Your notices and your state's site have the final word.</p>
+  </div>
+  <p class="aside">Saved in this browser only. Nothing is sent anywhere.</p>
+</section>
+''', active="dates")
+
+cards = "".join(f'''<a class="topic-card" href="{t["slug"]}.html"><span class="topic-title">{t["title"]}</span><span class="topic-blurb">{t["blurb"]}</span><span class="topic-count" data-topic="{t["slug"]}"></span></a>''' for t in TOPICS)
+page("resources", "Resources", f'''
+<section class="wide">
+  <p class="eyebrow">Resources</p>
+  <h1>You've got this. Here's everything, by topic.</h1>
+  <p class="lede">Take them in any order. Each page is short, with links to official sources.</p>
+  <div class="topic-grid">{cards}
+    <a class="topic-card is-tool" href="dates.html"><span class="topic-title">Your dates</span><span class="topic-blurb">Turn your dates into a deadline list.</span></a>
+  </div>
+  <div class="toolbar">
+    <button type="button" id="copy-md">Copy the full checklist</button>
+    <span class="hint-text">Paste it into Notion, Google Docs, or Notes.</span>
+    <button type="button" id="reset" class="quiet">Clear my progress</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+</section>
+''', active="resources")
+
+for i, t in enumerate(TOPICS):
+    nxt = TOPICS[(i+1) % len(TOPICS)]
+    extra = ""
+    if t.get("extra"):
+        extra = '<div class="resources-box"><h2>Helpful reads and tools</h2><ul>' + "".join(
+            f'<li><a href="{u}">{html.escape(n)}</a><span>{html.escape(d)}</span></li>' for n,u,d in t["extra"]) + "</ul></div>"
+    src = ""
+    if t["sources"]:
+        src = '<div class="sources"><h2>Sources</h2><ul>' + "".join(f'<li><a href="{u}">{html.escape(n)}</a></li>' for n,u in t["sources"]) + "</ul></div>"
+    page(t["slug"], t["title"], f'''
+<section class="narrow topic">
+  <p class="eyebrow"><a href="resources.html">Resources</a></p>
+  <h1>{t["title"]}</h1>
+  <p class="lede">{t["intro"]}</p>
+  <div class="group" id="{t["slug"]}-list"><p class="count-line"><span class="count"></span> done</p>{checks(t["items"])}</div>
+  {extra}
+  {src}
+  <a class="next-card" href="{nxt["slug"]}.html"><span class="next-k">Next topic</span><span class="next-t">{nxt["title"]}</span><span class="arrow" aria-hidden="true">→</span></a>
+</section>
+''', active="resources")
+
+# Data for the copy button and progress counts.
+data = {"topics": [{"slug": t["slug"], "title": t["title"], "items": [{"id": i, "text": ITEMS[i]} for i in t["items"]]} for t in TOPICS]}
+(ROOT / "data.js").write_text("window.LAYOFF_DATA = " + json.dumps(data, indent=1) + ";\n")
+print("built", len(STAGES) + len(TOPICS) + 4, "pages")

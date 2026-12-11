@@ -3,199 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laid off? A first-month checklist</title>
-<meta name="description" content="A plain checklist for the first month after a layoff: unemployment, health insurance, money, paperwork, references, and the job search.">
-<meta property="og:title" content="Laid off? A first-month checklist">
-<meta property="og:description" content="Unemployment, health insurance, money, paperwork, references, and the job search. Check things off as you go, or copy it.">
+<title>Layoff checklist</title>
+<meta name="description" content="I&#x27;m sorry. This sucks. A gentle, step-by-step guide for the first weeks after a layoff in the US.">
+<meta property="og:title" content="Layoff checklist">
+<meta property="og:description" content="I&#x27;m sorry. This sucks. A gentle, step-by-step guide for the first weeks after a layoff in the US.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to the checklist</a>
-
-<nav class="navbar" aria-label="Checklist sections">
+<body class="is-landing">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Site">
   <div class="nav-inner">
-    <a class="brand" href="#top">Layoff checklist</a>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links">Sections <span aria-hidden="true">▾</span></button>
-    <ol class="nav-links" id="nav-links">
-      <li><a href="#first-48-hours">First 48 hours <span class="pip" data-for="first-48-hours"></span></a></li>
-      <li><a href="#unemployment">Unemployment <span class="pip" data-for="unemployment"></span></a></li>
-      <li><a href="#health-insurance">Health <span class="pip" data-for="health-insurance"></span></a></li>
-      <li><a href="#money">Money <span class="pip" data-for="money"></span></a></li>
-      <li><a href="#paperwork">Paperwork <span class="pip" data-for="paperwork"></span></a></li>
-      <li><a href="#references">References <span class="pip" data-for="references"></span></a></li>
-      <li><a href="#job-search">Job search <span class="pip" data-for="job-search"></span></a></li>
-      <li><a href="#take-care">Self-care <span class="pip" data-for="take-care"></span></a></li>
-    </ol>
+    <a class="brand" href="index.html">Layoff checklist</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links"><li><a href="start.html">Start here</a></li><li><a href="dates.html">Your dates</a></li><li><a href="resources.html">Resources</a></li></ul>
   </div>
-  <div class="nav-bar" aria-hidden="true"><span id="nav-bar"></span></div>
+  <div class="nav-bar" title="Your overall progress" aria-hidden="true"><span id="nav-bar"></span></div>
 </nav>
-
-<header class="hero" id="top">
-  <p class="eyebrow">For anyone just laid off in the US</p>
-  <h1>Laid off? A first-month checklist</h1>
-  <p class="lede">The first week is a blur of portals, deadlines, and forms nobody explains. This is the list I wish I'd had. Check things off as you go. Your progress stays in this browser only.</p>
-  <div class="toolbar" role="toolbar" aria-label="Checklist actions">
-    <button type="button" id="copy-md">Copy as a checklist</button>
-    <button type="button" id="print">Print</button>
-    <button type="button" id="reset" class="quiet">Clear my progress</button>
-    <span id="status" role="status" aria-live="polite"></span>
-  </div>
-  <p class="overall"><span id="overall-count">0 of 0</span> done</p>
-  <div class="bar" aria-hidden="true"><span id="overall-bar"></span></div>
-</header>
-
-
-
 <main id="main">
 
-<section id="key-dates" class="dates" aria-labelledby="key-dates-h">
-  <h2 id="key-dates-h">Your key dates</h2>
-  <p class="note">Add what you know. The page turns them into estimated deadlines below and next to the related steps. Saved in this browser only.</p>
-  <div class="date-grid">
-    <label>Last day worked <input type="date" data-key="date-last-worked"></label>
-    <label>Health coverage ends <input type="date" data-key="date-coverage-ends"></label>
-    <label>Severance signing deadline <input type="date" data-key="date-severance-deadline"></label>
-    <label>Unemployment filed <input type="date" data-key="date-ui-filed"></label>
-    <label>Certification day
-      <select data-key="text-cert-day">
-        <option value="">Choose a day</option>
-        <option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
-      </select>
-    </label>
+<section class="landing">
+  <p class="eyebrow">If you were just laid off</p>
+  <h1>I'm sorry. This sucks.</h1>
+  <div class="landing-body">
+    <p>I've been here. I know the mix of shock, anger, relief, and dread that can all show up in one afternoon.</p>
+    <p><strong>This isn't a verdict on you.</strong> Layoffs are business decisions, usually made far from your work.</p>
+    <p><strong>You don't have to tell anyone today.</strong> Not your family, not LinkedIn. Tell people when you're ready.</p>
+    <p><strong>People may not know what to say.</strong> Some will say the wrong thing. That's about them, not you.</p>
+    <p><strong>You don't have to figure it all out this week.</strong> Just the next small thing.</p>
   </div>
-  <div id="timeline" class="timeline" hidden>
-    <h3>Coming up</h3>
-    <ol id="timeline-list"></ol>
-    <p class="fine">Estimates from common federal rules and typical state practice. Your notices and your state's site have the final word.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="start.html">Take one small step</a>
+    <a class="btn quiet" href="resources.html">Go straight to resources</a>
   </div>
-</section>
-
-<section id="first-48-hours" class="group">
-  <h2><a href="#first-48-hours">1. First 48 hours</a> <span class="count"></span></h2>
-  <ul class="checks">
-    <li data-id="f1">Breathe. Nothing on this list has to happen in the next hour.</li>
-    <li data-id="f2">Save what you're allowed to keep before access goes away: your own pay stubs, benefits info, reviews, and contacts. Don't take company files.</li>
-    <li data-id="f3">Fill in <a href="#key-dates">your key dates</a>. The page turns them into deadlines.</li>
-    <li data-id="f4">Ask HR to put anything verbal in writing: final pay, PTO payout, severance terms, and when benefits end.</li>
-    <li data-id="f5">Read the severance agreement before you sign it. If you're 40 or older, US law usually gives you at least 21 days to review (45 in a group layoff) and 7 days to revoke after signing (<a href="https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements">EEOC</a>).</li>
-    <li data-id="f6">Tell the people who need to know. You can decide later how public to be.</li>
-  </ul>
-</section>
-
-<section id="unemployment" class="group">
-  <h2><a href="#unemployment">2. Unemployment benefits</a> <span class="count"></span></h2>
-  <p class="note">File even if you're getting severance. Let the agency decide what you qualify for.</p>
-  <ul class="checks">
-    <li data-id="u1">Find your state's unemployment office with the <a href="https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx">CareerOneStop Unemployment Benefits Finder</a> (US Department of Labor).</li>
-    <li data-id="u2">File as soon as you can. In most states your claim starts the week you file, not the week you were laid off.</li>
-    <li data-id="u3">Learn your routine. Most states have you certify (claim) every week or two. Put it on your calendar.</li>
-    <li data-id="u4">Know the deadline for each certification. Missing it can cost you that week.</li>
-    <li data-id="u5">Report severance, PTO payout, and any work or income exactly as your state asks. Each state treats severance differently. Under-reporting can mean repayment and penalties.</li>
-    <li data-id="u6">Start a work search log on day one: date, company, role, how you applied, and the result. Most states require a set number of contacts each week.</li>
-    <li data-id="u7">Screenshot every confirmation and save every letter.</li>
-    <li data-id="u8">If you get a denial or overpayment notice, find the appeal deadline right away. It's often short.</li>
-    <li data-id="u9">Decide on tax withholding. Benefits are taxable, and you can usually have 10% withheld (<a href="https://www.irs.gov/individuals/employees/unemployment-compensation">IRS</a>).</li>
-  </ul>
-</section>
-
-<section id="health-insurance" class="group">
-  <h2><a href="#health-insurance">3. Health insurance</a> <span class="count"></span></h2>
-  <p class="note">You usually have two paths. Compare both before you choose.</p>
-  <ul class="checks">
-    <li data-id="h1">Confirm the exact date your current coverage ends.</li>
-    <li data-id="h2"><strong>COBRA</strong> keeps your exact plan, but you pay the full premium plus up to 2%. You get at least 60 days to elect it, and coverage is retroactive if you do (<a href="https://www.dol.gov/general/topic/health-plans/cobra">DOL</a>).</li>
-    <li data-id="h3"><strong>Marketplace:</strong> losing job-based coverage opens a Special Enrollment Period. You have 60 days after coverage ends to enroll, and you can apply up to 60 days early (<a href="https://www.healthcare.gov/have-job-based-coverage/if-you-lose-job-based-coverage/">HealthCare.gov</a>). Lower income this year may mean lower premiums.</li>
-    <li data-id="h4">Check a partner's employer plan. Losing coverage usually counts as a qualifying event there too.</li>
-    <li data-id="h5">Spend down FSA money before it ends. HSA money is yours to keep.</li>
-    <li data-id="h6">Book appointments and refills while your current plan is still active.</li>
-  </ul>
-</section>
-
-<section id="money" class="group">
-  <h2><a href="#money">4. Money</a> <span class="count"></span></h2>
-  <ul class="checks">
-    <li data-id="m1">Write a bare-bones monthly budget and figure out your runway in months.</li>
-    <li data-id="m2">Cancel or pause subscriptions you won't miss.</li>
-    <li data-id="m3">Call lenders or your landlord early if a payment will be tight. Early calls get better options.</li>
-    <li data-id="m4">Leave your 401(k) where it is or roll it over. Cashing out usually means taxes and penalties.</li>
-    <li data-id="m5">Check for unvested equity, ESPP balances, and any deadline to exercise stock options.</li>
-    <li data-id="m6">Ask whether life or disability insurance can be converted or carried with you.</li>
-    <li data-id="m7">Expect a W-2 from your employer and a 1099-G from your state at tax time.</li>
-  </ul>
-</section>
-
-<section id="paperwork" class="group">
-  <h2><a href="#paperwork">5. Paperwork to keep</a> <span class="count"></span></h2>
-  <p class="note">One folder, paper or digital. You'll need these for unemployment, taxes, and insurance.</p>
-  <ul class="checks">
-    <li data-id="p1">Separation or layoff letter</li>
-    <li data-id="p2">Severance agreement, signed copy</li>
-    <li data-id="p3">Final pay stubs and PTO payout</li>
-    <li data-id="p4">Benefits end notices and COBRA paperwork</li>
-    <li data-id="p5">Unemployment confirmations and letters</li>
-    <li data-id="p6">Work search log</li>
-  </ul>
-</section>
-
-<section id="references" class="group">
-  <h2><a href="#references">6. References and your story</a> <span class="count"></span></h2>
-  <ul class="checks">
-    <li data-id="r1">Ask two or three people to be references while your work is fresh. Get their personal emails.</li>
-    <li data-id="r2">Ask HR what they'll confirm to future employers. Often it's just dates and title.</li>
-    <li data-id="r3">Write down your wins and numbers now, before you forget them.</li>
-    <li data-id="r4">Write one neutral line for interviews, like "My role was cut in a company-wide layoff." Then talk about what you want next.</li>
-  </ul>
-</section>
-
-<section id="job-search" class="group">
-  <h2><a href="#job-search">7. Job search setup</a> <span class="count"></span></h2>
-  <ul class="checks">
-    <li data-id="j1">Before you apply anywhere, take a week to decide what you want next: role, level, domain, and how you want to work.</li>
-    <li data-id="j2">Update your resume and LinkedIn.</li>
-    <li data-id="j3">Pick a short list of target companies instead of applying everywhere.</li>
-    <li data-id="j4">Message your network with a specific ask, not just "I'm looking."</li>
-    <li data-id="j5">Set up one tracker for applications. It can double as your work search log.</li>
-    <li data-id="j6">Use free help. Your local <a href="https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx">American Job Center</a> offers career coaching and training at no cost.</li>
-  </ul>
-  <div class="resources">
-    <h3>Helpful reads and tools</h3>
-    <ul>
-      <li><a href="https://curatedambition.substack.com/p/why-is-it-so-hard-to-find-a-job-right-now">Why is it so hard to find a job right now?</a> <span>Curated Ambition, on Substack. Context for why this market feels so hard.</span></li>
-      <li><a href="https://jobright.ai">Jobright</a> <span>AI job matching across job boards, resume feedback, and help finding people at the companies you want.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section id="take-care" class="group">
-  <h2><a href="#take-care">8. Taking care of yourself</a> <span class="count"></span></h2>
-  <ul class="checks">
-    <li data-id="t1">Keep a simple daily routine: a wake time, a walk, a stopping point.</li>
-    <li data-id="t2">Set job search hours. It's a job, not your whole day.</li>
-    <li data-id="t3">Talk to someone: a friend, a former coworker, a therapist. Ask whether your EAP still covers sessions after you leave.</li>
-    <li data-id="t4">This can hit hard. If you're struggling, call or text <a href="https://988lifeline.org/">988</a> in the US.</li>
-  </ul>
-</section>
-
-<section class="sources" aria-labelledby="sources-h">
-  <h2 id="sources-h">Sources</h2>
-  <ul>
-    <li><a href="https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx">CareerOneStop: Unemployment Benefits Finder</a> (US Department of Labor)</li>
-    <li><a href="https://www.dol.gov/general/topic/health-plans/cobra">US Department of Labor: COBRA continuation coverage</a></li>
-    <li><a href="https://www.healthcare.gov/have-job-based-coverage/if-you-lose-job-based-coverage/">HealthCare.gov: If you lose job-based coverage</a></li>
-    <li><a href="https://www.irs.gov/individuals/employees/unemployment-compensation">IRS: Unemployment compensation</a></li>
-    <li><a href="https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements">EEOC: Waivers in severance agreements</a></li>
-    <li><a href="https://988lifeline.org/">988 Suicide &amp; Crisis Lifeline</a></li>
-  </ul>
 </section>
 
 </main>
-
-<footer>
-  <p>Not legal, tax, or financial advice. Rules differ by state and employer, so check your own paperwork and your state's site.</p>
-  <p>Made by <a href="https://www.tracylu.com">Tracy Lu</a>. Last reviewed December 2026.</p>
+<footer class="foot">
+  <p>Not legal, tax, or financial advice. Rules differ by state and employer, so check your own paperwork and your state's site. Your progress and dates stay in this browser only.</p>
+  <p>Made by <a href="https://www.tracylu.com">Tracy Lu</a>. It's what I wish I'd had after my own layoff. Last reviewed December 2026.</p>
 </footer>
-
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

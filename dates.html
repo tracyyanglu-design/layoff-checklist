@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your dates · Layoff checklist</title>
+<meta name="description" content="A gentle, step-by-step guide for the first weeks after a layoff in the US.">
+<meta property="og:title" content="Your dates · Layoff checklist">
+<meta property="og:description" content="A gentle, step-by-step guide for the first weeks after a layoff in the US.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Site">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Layoff checklist</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links"><li><a href="start.html">Start here</a></li><li><a href="dates.html" aria-current="page">Your dates</a></li><li><a href="resources.html">Resources</a></li></ul>
+  </div>
+  <div class="nav-bar" title="Your overall progress" aria-hidden="true"><span id="nav-bar"></span></div>
+</nav>
+<main id="main">
+
+<section class="narrow">
+  <p class="eyebrow">Your dates</p>
+  <h1>Turn your dates into deadlines.</h1>
+  <p class="lede">Add what you know. Leave the rest blank. You'll see what's coming up, and the same dates show up as reminders on the steps they affect.</p>
+  <div class="dates">
+    <div class="date-grid">
+      <label>Last day worked <input type="date" data-key="date-last-worked"></label>
+      <label>Health coverage ends <input type="date" data-key="date-coverage-ends"></label>
+      <label>Severance signing deadline <input type="date" data-key="date-severance-deadline"></label>
+      <label>Unemployment filed <input type="date" data-key="date-ui-filed"></label>
+      <label>Certification day
+        <select data-key="text-cert-day">
+          <option value="">Choose a day</option>
+          <option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div id="timeline" class="timeline" hidden>
+    <h2>Coming up</h2>
+    <ol id="timeline-list"></ol>
+    <p class="fine">Estimates from common federal rules and typical state practice. Your notices and your state's site have the final word.</p>
+  </div>
+  <p class="aside">Saved in this browser only. Nothing is sent anywhere.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Not legal, tax, or financial advice. Rules differ by state and employer, so check your own paperwork and your state's site. Your progress and dates stay in this browser only.</p>
+  <p>Made by <a href="https://www.tracylu.com">Tracy Lu</a>. It's what I wish I'd had after my own layoff. Last reviewed December 2026.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,13 +1,22 @@
-# Laid off? A first-month checklist
+# Laid off? A gentle guide for the first weeks
 
-A plain, one-page checklist for the first month after a layoff in the US: unemployment, health insurance, money, paperwork, references, the job search, and taking care of yourself.
+A small static site for anyone just laid off in the US. It starts with empathy, asks when it happened, gives only the few steps that matter right now, and then opens up to resources by topic.
 
-- Check items off as you go. Progress saves in your browser only. Nothing is sent anywhere.
-- **Copy as a checklist** puts a Markdown version on your clipboard to paste into Notion, Google Docs, or Notes.
-- **Print** gives a clean paper copy.
+- **index.html**: landing page.
+- **start.html**: "When did it happen?" with four stage pages (coming, today, weeks, later).
+- **resources.html**: topic hub, with one short page per topic.
+- **dates.html**: turns a few dates into estimated deadlines.
 
-Not legal, tax, or financial advice. Rules differ by state and employer.
+Progress and dates save in the browser only. Nothing is sent anywhere.
 
-## Run it locally
+## Editing
 
-Open `index.html` in a browser. No build step.
+Copy lives in `tools/build.py`. Edit it, then run:
+
+```
+python3 tools/build.py
+```
+
+The generated `.html` files and `data.js` are committed so GitHub Pages can serve them as is. Keep item ids stable: saved progress is keyed by them.
+
+Not legal, tax, or financial advice.
