@@ -225,7 +225,7 @@ window.LAYOFF_DATA = {
   },
   "OH": {
    "name": "Ohio",
-   "ui": "https://unemployment.ohio.gov/",
+   "ui": "https://jfs.ohio.gov/",
    "mkt": null
   },
   "OK": {

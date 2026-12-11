@@ -333,7 +333,7 @@ STATES = {
  "NY": ("New York", "https://dol.ny.gov/", ("NY State of Health", "https://nystateofhealth.ny.gov/")),
  "NC": ("North Carolina", "https://des.nc.gov/", None),
  "ND": ("North Dakota", "https://www.jobsnd.com/", None),
- "OH": ("Ohio", "https://unemployment.ohio.gov/", None),
+ "OH": ("Ohio", "https://jfs.ohio.gov/", None),
  "OK": ("Oklahoma", "https://oesc.ok.gov/", None),
  "OR": ("Oregon", "https://unemployment.oregon.gov/", None),
  "PA": ("Pennsylvania", "https://www.uc.pa.gov/", ("Pennie", "https://pennie.com/")),
