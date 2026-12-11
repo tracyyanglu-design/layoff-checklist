@@ -190,7 +190,8 @@ page("index", "", '''
     <p><strong>This isn't a verdict on you.</strong> Layoffs are business decisions, usually made far from your work.</p>
     <p><strong>You don't have to tell anyone today.</strong> Not your family, not LinkedIn. Tell people when you're ready.</p>
     <p><strong>People may not know what to say.</strong> Some will say the wrong thing. That's about them, not you.</p>
-    <p><strong>You will get through this, because you are capable and bring immense value to a company.</p>
+    <p><strong>Take a minute to breathe.</strong> Feel your feelings, all of them. Try to be kind to yourself.</p>
+    <p><strong>You will get through this,</strong> because you are capable and bring immense value to a company.</p>
     <p><strong>You don't have to figure it all out this week.</strong> Just the next small thing.</p>
   </div>
   <div class="cta-row">
