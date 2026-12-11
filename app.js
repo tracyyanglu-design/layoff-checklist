@@ -286,12 +286,42 @@
       ta.remove();
     }
   });
-  var resetBtn = document.getElementById("reset");
-  if (resetBtn) resetBtn.addEventListener("click", function () {
-    state = {}; save();
-    document.querySelectorAll(".item input").forEach(function (b) { b.checked = false; });
-    document.querySelectorAll("[data-key]").forEach(function (i) { i.value = ""; });
-    update(); deadlines(); say("Progress cleared.");
+  // Clear: checklist (all pages), dates, or just this page's items. Undo for a few seconds.
+  var toast = document.createElement("div");
+  toast.className = "toast"; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
+  document.body.appendChild(toast);
+  var toastTimer;
+  function refreshAll() {
+    document.querySelectorAll(".item input").forEach(function (b) { b.checked = !!state[b.id]; });
+    document.querySelectorAll("[data-key]").forEach(function (i) { i.value = state[i.dataset.key] || ""; });
+    update(); deadlines(); renderState();
+  }
+  function clearKeys(test, msg) {
+    var before = JSON.parse(JSON.stringify(state)), n = 0;
+    Object.keys(state).forEach(function (k) { if (test(k)) { delete state[k]; n++; } });
+    save(); refreshAll();
+    clearTimeout(toastTimer);
+    toast.innerHTML = "";
+    toast.appendChild(document.createTextNode(n ? msg + " " : "Nothing to clear."));
+    if (n) {
+      var u = document.createElement("button"); u.type = "button"; u.className = "link-btn"; u.textContent = "Undo";
+      u.addEventListener("click", function () { state = before; save(); refreshAll(); toast.classList.remove("show"); });
+      toast.appendChild(u);
+    }
+    toast.classList.add("show");
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 8000);
+  }
+  document.querySelectorAll("[data-clear]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var kind = btn.dataset.clear;
+      if (kind === "checks") clearKeys(function (k) { return k.indexOf("c-") === 0; }, "Checklist cleared.");
+      else if (kind === "dates") clearKeys(function (k) { return k.indexOf("date-") === 0; }, "Dates cleared.");
+      else {
+        var ids = {};
+        (btn.closest(".group") || document).querySelectorAll(".item input").forEach(function (b) { ids[b.id] = 1; });
+        clearKeys(function (k) { return ids[k]; }, "Unchecked.");
+      }
+    });
   });
 
   // Mobile menu.

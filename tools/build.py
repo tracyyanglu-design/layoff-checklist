@@ -228,7 +228,7 @@ for i, s in enumerate(STAGES):
   <p class="eyebrow"><a href="start.html">When did it happen?</a> · {s["label"]}</p>
   <h1>{s["title"]}</h1>
   <p class="lede">{s["lede"]}</p>
-  <div class="group">{checks(s["items"])}</div>
+  <div class="group">{checks(s["items"])}<div class="clear-under"><button type="button" class="link-btn" data-clear="page">Uncheck all</button></div></div>
   <p class="enough">{s["enough"]}</p>
   {'<a class="helped-link" href="helped.html"><span aria-hidden="true">🫶</span> Things that helped me <span aria-hidden="true">→</span></a>' if s["slug"] in ("weeks", "later") else ""}
   <a class="next-card" href="{nslug}.html"><span class="next-k">Next</span><span class="next-t">{nlabel}</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -254,7 +254,7 @@ page("dates", "Your dates", '''
     <ol id="timeline-list"></ol>
     <p class="fine">Estimates from common federal rules and typical state practice. Your notices and your state's site have the final word.</p>
   </div>
-  <p class="aside">Saved in this browser only. Nothing is sent anywhere.</p>
+  <div class="clear-row"><button type="button" class="quiet" data-clear="dates">Clear dates</button><span class="aside-inline">Saved in this browser only. Nothing is sent anywhere.</span></div>
 </section>
 ''', active="dates")
 
@@ -270,7 +270,8 @@ page("resources", "Resources", f'''
   </div>
   <div class="toolbar">
     <a class="btn primary" href="export.html">Save as PDF, Word, or Google Docs</a>
-    <button type="button" id="reset" class="quiet">Clear my progress</button>
+    <button type="button" class="quiet" data-clear="checks">Clear checklist</button>
+    <button type="button" class="quiet" data-clear="dates">Clear dates</button>
     <span id="status" role="status" aria-live="polite"></span>
   </div>
 </section>
@@ -292,7 +293,7 @@ for i, t in enumerate(TOPICS):
   <p class="lede">{t["intro"]}</p>
   {('<p class="enough">' + t["note"] + '</p>') if t.get("note") else ""}
   {'<div class="state-box" data-state-box="' + t["slug"] + '"></div>' if t["slug"] in ("unemployment","health") else ""}
-  <div class="group" id="{t["slug"]}-list"><p class="count-line"><span class="count"></span> done</p>{checks(t["items"])}</div>
+  <div class="group" id="{t["slug"]}-list"><div class="count-line"><span><span class="count"></span> done</span><button type="button" class="link-btn" data-clear="page">Uncheck all</button></div>{checks(t["items"])}</div>
   {extra}
   {src}
   <a class="next-card" href="{nxt["slug"]}.html"><span class="next-k">Next topic</span><span class="next-t">{nxt["title"]}</span><span class="arrow" aria-hidden="true">→</span></a>
