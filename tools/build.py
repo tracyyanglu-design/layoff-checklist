@@ -184,12 +184,13 @@ def checks(ids):
 page("index", "", '''
 <section class="landing">
   <p class="eyebrow">If you were just laid off</p>
-  <h1>I'm sorry. This sucks.</h1>
+  <h1>I'm sorry. This really sucks.</h1>
   <div class="landing-body">
     <p>I've been here. I know the mix of shock, anger, relief, and dread that can all show up in one afternoon.</p>
     <p><strong>This isn't a verdict on you.</strong> Layoffs are business decisions, usually made far from your work.</p>
     <p><strong>You don't have to tell anyone today.</strong> Not your family, not LinkedIn. Tell people when you're ready.</p>
     <p><strong>People may not know what to say.</strong> Some will say the wrong thing. That's about them, not you.</p>
+    <p><strong>You will get through this, because you are capable and bring immense value to a company.</p>
     <p><strong>You don't have to figure it all out this week.</strong> Just the next small thing.</p>
   </div>
   <div class="cta-row">
