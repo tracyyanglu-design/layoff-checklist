@@ -4,9 +4,11 @@ Run from the repo root:  python3 tools/build.py
 Edit copy here, then rebuild. The generated .html files are committed so
 GitHub Pages can serve them without a build step.
 """
-import json, html, pathlib
+import json, html, pathlib, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# Cache-busting version so browsers pick up new CSS/JS right after a deploy.
+VER = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in ("app.js", "style.css", "tools/build.py"))).hexdigest()[:8]
 SITE = "Layoff checklist"
 
 # ---------------------------------------------------------------- items
@@ -165,7 +167,7 @@ def page(name, title, body, active="", cls="", desc="A gentle, step-by-step guid
 <meta property="og:title" content="{html.escape(t)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={VER}">
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
@@ -174,8 +176,8 @@ def page(name, title, body, active="", cls="", desc="A gentle, step-by-step guid
 {body}
 </main>
 {FOOT}
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v={VER}"></script>
+<script src="app.js?v={VER}"></script>
 </body>
 </html>
 '''
@@ -228,7 +230,7 @@ for i, s in enumerate(STAGES):
   <p class="eyebrow"><a href="start.html">When did it happen?</a> · {s["label"]}</p>
   <h1>{s["title"]}</h1>
   <p class="lede">{s["lede"]}</p>
-  <div class="group">{checks(s["items"])}<div class="clear-under"><button type="button" class="link-btn" data-clear="page">Uncheck all</button></div></div>
+  <div class="group">{checks(s["items"])}<div class="clear-under"><button type="button" class="chip-btn" data-clear="page"><span aria-hidden="true">↺</span> Uncheck all</button></div></div>
   <p class="enough">{s["enough"]}</p>
   {'<a class="helped-link" href="helped.html"><span aria-hidden="true">🫶</span> Things that helped me <span aria-hidden="true">→</span></a>' if s["slug"] in ("weeks", "later") else ""}
   <a class="next-card" href="{nslug}.html"><span class="next-k">Next</span><span class="next-t">{nlabel}</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -293,7 +295,7 @@ for i, t in enumerate(TOPICS):
   <p class="lede">{t["intro"]}</p>
   {('<p class="enough">' + t["note"] + '</p>') if t.get("note") else ""}
   {'<div class="state-box" data-state-box="' + t["slug"] + '"></div>' if t["slug"] in ("unemployment","health") else ""}
-  <div class="group" id="{t["slug"]}-list"><div class="count-line"><span><span class="count"></span> done</span><button type="button" class="link-btn" data-clear="page">Uncheck all</button></div>{checks(t["items"])}</div>
+  <div class="group" id="{t["slug"]}-list"><div class="count-line"><span><span class="count"></span> done</span><button type="button" class="chip-btn" data-clear="page"><span aria-hidden="true">↺</span> Uncheck all</button></div>{checks(t["items"])}</div>
   {extra}
   {src}
   <a class="next-card" href="{nxt["slug"]}.html"><span class="next-k">Next topic</span><span class="next-t">{nxt["title"]}</span><span class="arrow" aria-hidden="true">→</span></a>
