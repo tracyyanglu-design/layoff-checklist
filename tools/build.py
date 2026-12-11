@@ -184,6 +184,7 @@ def checks(ids):
 # ---------------------------------------------------------------- pages
 page("index", "", '''
 <section class="landing">
+  <div class="hug" aria-hidden="true"><span>🫂</span></div>
   <p class="eyebrow">If you were just laid off</p>
   <h1>I'm sorry. This really sucks.</h1>
   <div class="landing-body">

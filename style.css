@@ -183,3 +183,12 @@ button{font-size:15px;padding:9px 16px}
   .item input:checked + label{text-decoration:none;color:#000}
   .hint{display:none}
 }
+
+/* Landing hug: a slow "breathe with me" pulse, about 5 breaths a minute */
+.hug{width:64px;height:64px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;margin:0 0 20px;position:relative}
+.hug span{font-size:34px;line-height:1;display:block;animation:hug 6s ease-in-out infinite}
+.hug::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:halo 6s ease-in-out infinite}
+@keyframes hug{0%,100%{transform:scale(1)}45%,55%{transform:scale(1.12)}}
+@keyframes halo{0%{transform:scale(1);opacity:0}45%{opacity:.35}100%{transform:scale(1.45);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hug span,.hug::after{animation:none}}
+@media (max-width:600px){.hug{width:52px;height:52px;margin-bottom:14px}.hug span{font-size:28px}}
