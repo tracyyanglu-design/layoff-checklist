@@ -195,8 +195,9 @@ page("index", "", '''
   </div>
   <div class="cta-row">
     <a class="btn primary" href="start.html">Take one small step</a>
-    <a class="btn quiet" href="resources.html">Go straight to resources</a>
+    <a class="btn quiet" href="resources.html">Go straight to resources <span aria-hidden="true">→</span></a>
   </div>
+  <p class="landing-note">Use it as a starting point. Check things off, add your dates, then <a href="export.html">print it or save it</a> as a PDF, Word doc, or Google Doc.</p>
 </section>
 ''', cls="is-landing",
  desc="I'm sorry. This sucks. A gentle, step-by-step guide for the first weeks after a layoff in the US.")
@@ -260,7 +261,7 @@ page("resources", "Resources", f'''
 <section class="wide">
   <p class="eyebrow">Resources</p>
   <h1>You've got this. Here's everything, by topic.</h1>
-  <p class="lede">Take them in any order. Each page is short, with links to official sources.</p>
+  <p class="lede">Take them in any order. Each page is short, with links to official sources. Make it yours: check things off, add your dates, then <a href="export.html">print or save your copy</a>.</p>
   <div class="topic-grid">{cards}
     <a class="topic-card is-tool" href="dates.html"><span class="topic-title">Your dates</span><span class="topic-blurb">Turn your dates into a deadline list.</span></a>
   </div>
