@@ -72,7 +72,6 @@ ITEMS = {
   "t1": "Keep a simple daily routine: a wake time, a walk, a stopping point.",
   "t2": "Set job search hours. It's a job, not your whole day.",
   "t3": "Talk to someone: a friend, a former coworker, a therapist. Ask whether your EAP still covers sessions after you leave.",
-  "t4": 'This can hit hard. If you\'re struggling, call or text <a href="https://988lifeline.org/">988</a> in the US.',
 }
 
 # ---------------------------------------------------------------- topics (resources)
@@ -110,8 +109,7 @@ TOPICS = [
   dict(slug="care", title="Taking care of yourself", blurb="Routine, limits, and people.",
        intro="The search is long. Pace yourself like it is. And see <a href=\"helped.html\">things that helped me</a>.",
        note="<strong>People may not know what to say.</strong> Some will say the wrong thing. Some will be helpful. Either way, don't pay too much attention. That's more about them than you.",
-       items=["t1","t2","t3","t4"],
-       sources=[("988 Suicide & Crisis Lifeline","https://988lifeline.org/")]),
+       items=["t1","t2","t3"], sources=[]),
 ]
 
 # ---------------------------------------------------------------- stages
@@ -157,7 +155,7 @@ def nav(active):
 
 FOOT = '''<footer class="foot">
   <p>Not legal, tax, or financial advice. Rules differ by state and employer, so check your own paperwork and your state's site. Your progress and dates stay in this browser only.</p>
-  <p>Made by <a href="https://www.tracylu.com">Tracy Lu</a>. It's what I wish I'd had after my own layoff. Last reviewed December 2026.</p>
+  <p>Made by <a href="https://www.tracylu.com">Tracy Lu</a>. It's what I wish I'd had after my own layoff. Last reviewed December 2026. Free to copy and adapt with credit (<a href="https://github.com/tracyyanglu-design/layoff-checklist">CC BY 4.0, on GitHub</a>).</p>
 </footer>'''
 
 def page(name, title, body, active="", cls="", desc="A gentle, step-by-step guide for the first weeks after a layoff in the US."):

@@ -543,10 +543,6 @@ window.LAYOFF_DATA = {
     {
      "id": "t3",
      "text": "Talk to someone: a friend, a former coworker, a therapist. Ask whether your EAP still covers sessions after you leave."
-    },
-    {
-     "id": "t4",
-     "text": "This can hit hard. If you're struggling, call or text <a href=\"https://988lifeline.org/\">988</a> in the US."
     }
    ]
   }

@@ -30,3 +30,7 @@ Don't edit the `.html` files or `data.js` directly: they're generated and get ov
 To build locally: `python3 tools/build.py`.
 
 Not legal, tax, or financial advice.
+
+## License
+
+Code: MIT (see `LICENSE`). Text: CC BY 4.0 (see `LICENSE-CONTENT.md`). Copy it, adapt it, share it. Just credit the original.
