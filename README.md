@@ -9,14 +9,18 @@ A small static site for anyone just laid off in the US. It starts with empathy, 
 
 Progress and dates save in the browser only. Nothing is sent anywhere.
 
-## Editing
+## Editing copy
 
-Copy lives in `tools/build.py`. Edit it, then run:
+All copy lives in `tools/build.py`. To change it in the browser:
 
-```
-python3 tools/build.py
-```
+1. Open `tools/build.py` on GitHub and click the pencil icon.
+2. Edit the text inside the quotes.
+3. Click **Commit changes**.
 
-The generated `.html` files and `data.js` are committed so GitHub Pages can serve them as is. Keep item ids stable: saved progress is keyed by them.
+The "Build and deploy site" action rebuilds every page and publishes it, usually within a minute or two. Check progress under the **Actions** tab.
+
+Don't edit the `.html` files or `data.js` directly: they're generated and get overwritten on the next build. Keep item ids (like `"u2"`) as they are: saved progress is keyed by them.
+
+To build locally: `python3 tools/build.py`.
 
 Not legal, tax, or financial advice.
