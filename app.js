@@ -53,7 +53,6 @@
 
   // ---- Dates -> estimated deadlines ----
   var DAY = 86400000;
-  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   function parse(v) { if (!v) return null; var p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
   function add(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
@@ -71,17 +70,11 @@
     return n === -1 ? "yesterday" : Math.abs(n) + " days ago";
   }
   function tone(d) { var n = until(d); return n < 0 ? "past" : n <= 7 ? "soon" : "later"; }
-  function nextWeekday(name) {
-    var i = DAYS.indexOf(name); if (i < 0) return null;
-    var t = today(); return add(t, (i - t.getDay() + 7) % 7);
-  }
-  function saturdayOf(d) { return add(d, 6 - d.getDay()); }
 
   function deadlines() {
     var v = function (k) { return parse(state[k]); };
     var worked = v("date-last-worked"), cover = v("date-coverage-ends"),
-        sev = v("date-severance-deadline"), filed = v("date-ui-filed"),
-        certDay = state["text-cert-day"] || "";
+        sev = v("date-severance-deadline");
     var events = [];   // {date, text, item}
     var hints = {};    // item id -> [{text, date}]
     function hint(id, text, date) { (hints[id] = hints[id] || []).push({ text: text, date: date }); }
@@ -92,20 +85,9 @@
       hint("f5", "Your signing deadline is " + fmt(sev) + " (" + rel(sev) + ").", sev);
     }
 
-    if (filed) {
-      var firstWeekEnd = saturdayOf(filed);
-      hint("u2", "Filed " + fmt(filed) + ". In most states your first claim week ends " + fmt(firstWeekEnd) + ".", null);
-      ev(add(firstWeekEnd, 1), "Earliest day to certify for your first week (most states)", "u3");
-    } else if (worked) {
+    if (worked) {
       var since = -until(worked);
-      if (since >= 0) hint("u2", "Your last day was " + since + (since === 1 ? " day" : " days") + " ago. If you haven't filed, file now.", today());
-    }
-    if (certDay) {
-      var nc = nextWeekday(certDay);
-      ev(nc, "Next certification (" + certDay + "s)", "u4");
-      hint("u4", "Your next certification is " + fmt(nc) + " (" + rel(nc) + ").", nc);
-    } else if (filed) {
-      hint("u4", "Pick your certification day above to see the next one here.", null);
+      if (since >= 0) hint("u2", "Your last day was " + since + (since === 1 ? " day" : " days") + " ago. If you haven't filed for unemployment, file now.", null);
     }
 
     if (cover) {
@@ -228,7 +210,7 @@
   // ---- Export page ----
   var exDates = document.getElementById("ex-dates");
   if (exDates) {
-    var labels = [["state", "Your state"], ["date-last-worked", "Last day worked"], ["date-coverage-ends", "Health coverage ends"], ["date-severance-deadline", "Severance signing deadline"], ["date-ui-filed", "Unemployment filed"], ["text-cert-day", "Certification day"]];
+    var labels = [["state", "Your state"], ["date-last-worked", "Last day worked"], ["date-coverage-ends", "Health coverage ends"], ["date-severance-deadline", "Severance signing deadline"]];
     labels.forEach(function (l) {
       var v = state[l[0]];
       if (l[0] === "state" && v && STATES[v]) v = STATES[v].name;
@@ -271,7 +253,7 @@
   function strip(h) { var d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); }
   function toMarkdown() {
     var out = ["# Laid off? A first-month checklist", ""];
-    var labels = { "date-last-worked": "Last day worked", "date-coverage-ends": "Health coverage ends", "date-severance-deadline": "Severance signing deadline", "date-ui-filed": "Unemployment filed", "text-cert-day": "Certification day" };
+    var labels = { "date-last-worked": "Last day worked", "date-coverage-ends": "Health coverage ends", "date-severance-deadline": "Severance signing deadline" };
     out.push("## Your key dates", "");
     Object.keys(labels).forEach(function (k) { out.push("- " + labels[k] + ": " + (state[k] || "______")); });
     out.push("");

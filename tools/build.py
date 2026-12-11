@@ -238,13 +238,6 @@ page("dates", "Your dates", '''
       <label>Last day worked <input type="date" data-key="date-last-worked"></label>
       <label>Health coverage ends <input type="date" data-key="date-coverage-ends"></label>
       <label>Severance signing deadline <input type="date" data-key="date-severance-deadline"></label>
-      <label>Unemployment filed <input type="date" data-key="date-ui-filed"></label>
-      <label>Certification day
-        <select data-key="text-cert-day">
-          <option value="">Choose a day</option>
-          <option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
-        </select>
-      </label>
     </div>
   </div>
   <div id="timeline" class="timeline" hidden>
@@ -394,7 +387,7 @@ def build_docx():
     d.add_heading("Laid off? A first-month checklist", 0)
     d.add_paragraph("A plain checklist for the first weeks after a layoff in the US. Delete what doesn't apply. Rules differ by state and employer, so treat this as a map, not legal or financial advice.")
     d.add_heading("Your key dates", 1)
-    for lbl in ["Your state", "Last day worked", "Health coverage ends", "Severance signing deadline", "Unemployment filed", "Certification day"]:
+    for lbl in ["Your state", "Last day worked", "Health coverage ends", "Severance signing deadline"]:
         d.add_paragraph(f"{lbl}: ______________")
     for t in TOPICS:
         d.add_heading(t["title"], 1)
