@@ -140,7 +140,7 @@ def nav(active):
   <div class="nav-inner">
     <a class="brand" href="index.html">{SITE}</a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
-    <ul class="nav-links" id="nav-links">{lis}</ul>
+    <ul class="nav-links" id="nav-links">{lis}<li class="nav-state"><label><span class="sr-only">Your state</span><select data-key="state" class="state-select nav-select"></select></label></li></ul>
   </div>
   <div class="nav-bar" title="Your overall progress" aria-hidden="true"><span id="nav-bar"></span></div>
 </nav>'''
@@ -208,6 +208,11 @@ page("start", "Start here", f'''
   <p class="eyebrow">Start here</p>
   <h1>When did it happen?</h1>
   <p class="lede">Pick the closest one. You'll get only the few steps that matter right now.</p>
+  <div class="state-first">
+    <label for="start-state">Where do you live?</label>
+    <select id="start-state" data-key="state" class="state-select"></select>
+    <span class="state-why">So we can link your state's unemployment office and health marketplace. You can change it anytime in the top bar.</span>
+  </div>
   <div class="choices">{stage_cards}</div>
   <p class="aside">Not sure? <a href="today.html">Start with today</a>. You can't pick wrong.</p>
 </section>

@@ -16,7 +16,7 @@
   <div class="nav-inner">
     <a class="brand" href="index.html">Layoff checklist</a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
-    <ul class="nav-links" id="nav-links"><li><a href="start.html" aria-current="page">Start here</a></li><li><a href="dates.html">Your dates</a></li><li><a href="resources.html">Resources</a></li></ul>
+    <ul class="nav-links" id="nav-links"><li><a href="start.html" aria-current="page">Start here</a></li><li><a href="dates.html">Your dates</a></li><li><a href="resources.html">Resources</a></li><li class="nav-state"><label><span class="sr-only">Your state</span><select data-key="state" class="state-select nav-select"></select></label></li></ul>
   </div>
   <div class="nav-bar" title="Your overall progress" aria-hidden="true"><span id="nav-bar"></span></div>
 </nav>
@@ -26,6 +26,11 @@
   <p class="eyebrow">Start here</p>
   <h1>When did it happen?</h1>
   <p class="lede">Pick the closest one. You'll get only the few steps that matter right now.</p>
+  <div class="state-first">
+    <label for="start-state">Where do you live?</label>
+    <select id="start-state" data-key="state" class="state-select"></select>
+    <span class="state-why">So we can link your state's unemployment office and health marketplace. You can change it anytime in the top bar.</span>
+  </div>
   <div class="choices"><a class="choice" href="coming.html"><span class="choice-label">It's coming</span><span class="choice-sub">I've been told, but I'm still working</span><span class="arrow" aria-hidden="true">→</span></a><a class="choice" href="today.html"><span class="choice-label">Today or yesterday</span><span class="choice-sub">It just happened</span><span class="arrow" aria-hidden="true">→</span></a><a class="choice" href="weeks.html"><span class="choice-label">In the last week or two</span><span class="choice-sub">The dust is settling</span><span class="arrow" aria-hidden="true">→</span></a><a class="choice" href="later.html"><span class="choice-label">A month or more ago</span><span class="choice-sub">I'm in it now</span><span class="arrow" aria-hidden="true">→</span></a></div>
   <p class="aside">Not sure? <a href="today.html">Start with today</a>. You can't pick wrong.</p>
 </section>
